@@ -2,7 +2,7 @@
 
 A curated list of public software and technical projects built by Chitkara University students, alumni, and faculty.
 
-Explore real projects, learn from their source code, and discover fellow builders across the Punjab and Himachal Pradesh campuses.
+Discover fellow builders across the Punjab and Himachal Pradesh campuses. The directory is open for its first community submissions.
 
 [Add your project](CONTRIBUTING.md) · [Suggest a project](https://github.com/smresponsibilities/awesome-chitkara-projects/issues/new?template=project-suggestion.md) · [Browse contributions](https://github.com/smresponsibilities/awesome-chitkara-projects/pulls)
 
@@ -13,11 +13,11 @@ Explore real projects, learn from their source code, and discover fellow builder
 
 ## Web Apps
 
-- [QuizDeck](https://github.com/smresponsibilities/QuizDeck) - Real-time multiplayer quiz engine with Socket.IO rooms, synchronized questions and live scoring.
+<!-- Awaiting community submissions. -->
 
 ## Desktop Apps & Tools
 
-- [DIYPets](https://github.com/smresponsibilities/diypets) - Rust desktop mascot engine with a sprite editor, multi-pet support and an MCP server.
+<!-- Awaiting community submissions. -->
 
 ## Related Lists
 
