@@ -65,7 +65,7 @@ Public metadata and README lengths fetched on 2026-12-04 IST. These repositories
 
 ## Ten-scenario regression replay
 
-Ten additional real repository metadata snapshots drive isolated PR and issue-form scenarios. The scenarios include archived and inactive repositories, duplicates, missing evidence, mismatched category, unchecked consent, vague evidence, file URLs and alternate README formats. Form answers are synthetic, never public submissions. Run `node scripts/ten-repository-dry-runs.test.cjs` locally. CI repeats the four regression scripts ten times; this tests repeatability, not real application functionality or creator affiliation.
+Ten additional real repository metadata snapshots drive isolated PR and issue-form scenarios. The scenarios include archived and inactive repositories, duplicates, missing evidence, mismatched category, unchecked consent, vague evidence, file URLs and alternate README formats. Form answers are synthetic, never public submissions. Run `node scripts/ten-repository-dry-runs.test.cjs` locally. CI runs the focused suites once; the independent discovery workflow explores broader contributor scenarios. These tests do not establish real application functionality or creator affiliation.
 
 ## Regression isolation and PR feedback
 
@@ -73,7 +73,7 @@ Repository dry runs generate independent catalogs with 0, 1 and 5 entries per ca
 
 ## Stress checks
 
-Main-branch CI and manual validation run 100 full cycles with different deterministic seeds; PR CI runs ten to keep contribution checks fast. Each cycle checks the existing suites plus ten seeded assertions across varied categories, catalog sizes and line endings. Failures print the exact seed, suite and error. Synthetic fixtures never become directory entries. Duplicate suggestions now receive CAT004 against the trusted main README; failed PR validation receives PR009, duplicate form headings INT008, and markup or secondary links in entries CAT009. The bot's labels are advisory, not permission to merge.
+The former 100-cycle repeated regression job has been retired from CI. Focused validation runs once; the independent discovery audit explores 100 challenge definitions across ten contributor contexts. The old seeded runner remains available for targeted local debugging. Synthetic fixtures never become directory entries. Duplicate suggestions now receive CAT004 against the trusted main README; failed PR validation receives PR009, duplicate form headings INT008, and markup or secondary links in entries CAT009. The bot's labels are advisory, not permission to merge.
 
 ## Contributor discovery audit
 
