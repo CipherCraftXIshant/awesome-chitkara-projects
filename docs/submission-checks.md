@@ -88,3 +88,7 @@ Round 4 creates disposable Git repositories, starts two independently valid cont
 ## Round 5: structure and trust boundaries
 
 Run `node scripts/discovery-round5.cjs` for 100 new challenge definitions across ten contributor contexts. This covers 200 Markdown structure cases, 250 repository identity cases, 250 form cases, 150 combined metadata and quality cases, and 150 workflow event cases. CAT011 detects repeated or misplaced reserved headings; INT009 detects unfinished markup in submissions. The trusted check also validates catalog structure for maintenance PRs with other changed files. No live issues, branches or external projects are modified by the audit.
+
+## Catalog health and editorial review
+
+The `catalog-health` workflow is read-only, runs on a weekly schedule and can be dispatched manually. It checks existing GitHub entries against public repository metadata, reports missing or redirected repositories, archived or inactive projects and access failures, and leaves the decision to maintainers. Non-GitHub entries are listed for manual review. It never opens issues, deletes entries or executes listed code. Review the report in Actions and use the [maintainer checklist](maintainer-review.md). Awesome lint is version-pinned at 2.3.0; the link checker now includes the living troubleshooting and review guides (historical CI artifact links may expire, so old audit reports are not included in that recurring scan).
