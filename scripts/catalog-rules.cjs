@@ -19,7 +19,10 @@ function catalog(text,categories){
   const errors=[],entries=[],seen=new Set(),headings=[],toc=[];
   let section="",inFence=false;
   for(const [i,line] of text.split(/\r?\n/).entries()){
-    if(/^```/.test(line)){inFence=!inFence;continue}
+    if(/^\s*(?:```|~~~)/.test(line)){
+      if(categories.includes(section)||section==="Contents")errors.push({code:"CAT008",line:i+1,message:"Do not hide entries or contents inside a code fence; use visible Markdown list entries."});
+      inFence=!inFence;continue
+    }
     if(inFence)continue;
     const h=/^## (.+)$/.exec(line);
     if(h){section=h[1];if(!["Contents","Related Lists","Contributing","Footnotes"].includes(section))headings.push(section);continue}
@@ -28,7 +31,9 @@ function catalog(text,categories){
       if(!m||m[2]!==anchor(m[1]))errors.push({code:"CAT001",line:i+1,message:"Fix the Contents link: use the exact category name and its GitHub heading anchor."});
       else toc.push(m[1]);
     }
-    if(!categories.includes(section)||!line.trim()||/^\s*<!--.*-->\s*$/.test(line))continue;
+    if(!categories.includes(section)||!line.trim())continue;
+    if(/^\s*<!-- (?:Awaiting community submissions\. Add an eligible project here\.|Placeholder) -->\s*$/.test(line))continue;
+    if(/<!--|-->/.test(line)){errors.push({code:"CAT008",line:i+1,message:"Keep project entries visible; do not hide content in HTML comments."});continue}
     const m=/^- \[([^\[\]]+)\]\(([^()\s]+)\) - (.+)$/.exec(line);
     if(!m){errors.push({code:"CAT002",line:i+1,message:"Use exactly: - [Project Name](https://github.com/owner/repo) - Objective description."});continue}
     const url=repositoryURL(m[2]);
@@ -44,11 +49,11 @@ function catalog(text,categories){
 }
 
 function fields(body){
-  const result={};
+  const result=Object.create(null);
   let current="";
   for(const line of (body||"").replace(/<!--[\s\S]*?-->/g,"").split(/\r?\n/)){
     const h=/^### (.+?)\s*$/.exec(line);
-    if(h){current=h[1];result[current]="";continue}
+    if(h){current=h[1];if(Object.hasOwn(result,current))result[current]+="\n";else result[current]="";continue}
     if(current)result[current]+=(result[current]?"\n":"")+line;
   }
   return Object.fromEntries(Object.entries(result).map(([k,v])=>[k,v.trim()]));

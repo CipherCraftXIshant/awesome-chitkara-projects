@@ -66,3 +66,7 @@ Public metadata and README lengths fetched on 2026-12-04 IST. These repositories
 ## Ten-scenario regression replay
 
 Ten additional real repository metadata snapshots drive isolated PR and issue-form scenarios. The scenarios include archived and inactive repositories, duplicates, missing evidence, mismatched category, unchecked consent, vague evidence, file URLs and alternate README formats. Form answers are synthetic, never public submissions. Run `node scripts/ten-repository-dry-runs.test.cjs` locally. CI repeats the four regression scripts ten times; this tests repeatability, not real application functionality or creator affiliation.
+
+## Regression isolation and PR feedback
+
+Repository dry runs generate independent catalogs with 0, 1 and 5 entries per category. Catalog growth tests also cover 20 entries in every category, existing duplicates, removals, reordering, hidden entries and malicious URL syntax. The candidate README is validated separately, never reused as a synthetic fixture. PR intake runs after the read-only catalog workflow completes, fetching the current PR through the API and ignoring stale or unrelated runs. No PR artifacts or PR code are executed with write permissions. Maintainers can manually rerun intake with a PR number. `CAT008` identifies hidden catalog content.
