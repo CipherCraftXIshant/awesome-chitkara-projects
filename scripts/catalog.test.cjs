@@ -24,6 +24,7 @@ function runTests(assert){
     test("wrong category fails",()=>code(submission(base,add(base),{...meta,body:body.replace("Web Apps","Mobile Apps")},cats),"PR006")),
     test("mismatched URL fails",()=>code(submission(base,add(base),{...meta,body:body.replace("example/app","example/other")},cats),"PR005")),
     test("two additions fail",()=>code(submission(base,add(base,line+"\n- [Other](https://github.com/example/other) - Another documented application."),meta,cats),"PR001")),
+    test("unrelated README edit fails",()=>code(submission(base,add(base).replace("# Awesome Test","# Other title"),meta,cats),"PR008")),
     test("unrelated files fail",()=>code(submission(base,add(base),{...meta,changedPaths:["README.md","SECURITY.md"]},cats),"PR003")),
     test("empty Add PR fails",()=>code(submission(base,base,meta,cats),"PR001")),
     test("invalid category fails",()=>code(intake(body.replace("Web Apps","New category"),cats,"pr"),"INT003")),

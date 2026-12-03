@@ -94,6 +94,9 @@ function submission(base,current,meta,categories){
       if((meta.title||"").trim()!=="Add "+e.name)error("PR004","Set the PR title to Add followed by the exact project name from your README entry.",e.line);
       if(form.url&&form.url.key!==e.key)error("PR005","Make Project repository in the PR body match the README entry.",e.line);
       if(form.category&&form.category!==e.category)error("PR006","Make Category in the PR body match the README section.",e.line);
+      const normalize=s=>s.split(/\r?\n/).filter(line=>line.trim()&&!/^\s*<!-- Awaiting community submissions\. Add an eligible project here\. -->\s*$/.test(line)).join("\n");
+      const withoutEntry=current.split(/\r?\n/).filter((line,i)=>i!==e.line-1).join("\n");
+      if(normalize(base)!==normalize(withoutEntry))error("PR008","Keep other README text unchanged. Add only your project line; propose unrelated changes separately.",e.line);
       const same=result.entries.filter(x=>x.category===e.category);
       if(same[same.length-1]!==e)error("PR007","Append the new entry at the bottom of its category.",e.line);
     }

@@ -29,10 +29,11 @@
 | PR004 | Match the exact title to the project name: Add Project Name. |
 | PR005 / PR006 | Match the URL and category in the body to the README. |
 | PR007 | Append the entry to the bottom of its category. |
+| PR008 | Keep unrelated README text unchanged. |
 
 ## Maintainer operations
 
-- `catalog-validation`: read-only PR validation and offline regression fixtures.
+- `catalog-validation`: read-only PR validation and offline regression fixtures and mock-API tests of the triage lifecycle.
 - `intake-triage`: trusted main checkout, managed labels and a single intake feedback comment; no submitted code execution.
 - `awesome-lint`: existing strict Awesome Markdown lint.
 - `link-check`: existing link checker.

@@ -29,7 +29,7 @@ module.exports=async function({github,context,core}){
   const title=item.title||"";
   const kind=pr?(/^Add\s+/i.test(title)?"pr":null):(/^Suggest project:/i.test(title)?"suggestion":null);
   if(!kind){
-    const labels=pr?[]:/^Fix entry:|^Remove or correct:/i.test(title)?["maintenance"]:/^Category:/i.test(title)?["category request"]:[];
+    const labels=pr?[]:/^Fix entry:|^Remove or correct:/i.test(title)?["maintenance"]:/^Category:/i.test(title)?["category request"]:/^Help:/i.test(title)?["contribution help"]:[];
     if(labels.length){await ensure(labels);await github.rest.issues.addLabels({...scope,issue_number:item.number,labels})}
     return;
   }

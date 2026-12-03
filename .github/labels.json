@@ -248,5 +248,10 @@
     "name": "category: Research & Academic",
     "color": "bfdadc",
     "description": "Project category"
+  },
+  {
+    "name": "contribution help",
+    "color": "d876e3",
+    "description": "A contributor requests help with the submission process"
   }
 ]

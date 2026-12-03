@@ -1,7 +1,7 @@
 name: "Get contribution help"
 description: "Ask for help submitting or choosing a category."
 title: "Help: "
-labels: ["question","good first issue"]
+labels: ["question","contribution help"]
 body:
   - type: dropdown
     id: stage
