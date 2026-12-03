@@ -35,5 +35,20 @@ jobs:
         run: node scripts/triage.test.cjs
       - name: Replay four real repository metadata snapshots
         run: node scripts/real-repositories.test.cjs
+      - name: Ten distinct repository submission scenarios
+        run: node scripts/ten-repository-dry-runs.test.cjs
+      - name: Repeat regression dry run ten times
+        shell: bash
+        run: |
+          set -euo pipefail
+          for cycle in {1..10}; do
+            echo "::group::Regression repetition $cycle/10"
+            node scripts/catalog.test.cjs
+            node scripts/triage.test.cjs
+            node scripts/real-repositories.test.cjs
+            node scripts/ten-repository-dry-runs.test.cjs
+            echo "::endgroup::"
+            echo "PASS repetition $cycle/10"
+          done
       - name: Validate catalog and submission metadata
         run: node scripts/validate-catalog.cjs

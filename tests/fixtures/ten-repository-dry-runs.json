@@ -1,0 +1,228 @@
+{
+  "observed": "2026-12-04",
+  "note": "Public metadata and README snapshots; form fields and mutations are synthetic; no creator affiliation, consent or actual runtime verified.",
+  "repositories": [
+    {
+      "repository": "github/gitignore",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 3284,
+        "license": {
+          "spdx_id": "CC0-1.0"
+        },
+        "pushed_at": "2026-11-24T22:37:32Z"
+      },
+      "readmePath": "README.md",
+      "readmeLength": 5833,
+      "readmeSha": "e688adc37fd68c6c2174a9aac06031fb768626ad",
+      "category": "Dev Tools & Libraries",
+      "name": "Gitignore",
+      "description": "Collection of version control ignore templates.",
+      "scenario": "valid",
+      "expectedExceptions": []
+    },
+    {
+      "repository": "angular/angular.js",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": true,
+        "size": 101796,
+        "license": {
+          "spdx_id": "MIT"
+        },
+        "pushed_at": "2024-04-12T17:43:16Z"
+      },
+      "readmePath": "README.md",
+      "readmeLength": 6123,
+      "readmeSha": "9a86e8b34858571afedfb4fef177bc53b15b7445",
+      "category": "Web Apps",
+      "name": "AngularJS",
+      "description": "JavaScript framework for browser applications.",
+      "scenario": "archived",
+      "expectedExceptions": [
+        "EX001"
+      ]
+    },
+    {
+      "repository": "octocat/Spoon-Knife",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 2,
+        "license": null,
+        "pushed_at": "2024-08-21T15:25:42Z"
+      },
+      "readmePath": "README.md",
+      "readmeLength": 779,
+      "readmeSha": "f4790267d0d362a90d6799759ece092616c40779",
+      "category": "Open Source & Tooling",
+      "name": "Spoon-Knife",
+      "description": "Example repository demonstrating GitHub forks.",
+      "scenario": "inactive",
+      "expectedExceptions": [
+        "EX002"
+      ]
+    },
+    {
+      "repository": "twbs/bootstrap",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 333135,
+        "license": {
+          "spdx_id": "MIT"
+        },
+        "pushed_at": "2026-12-01T14:10:06Z"
+      },
+      "readmePath": "README.md",
+      "readmeLength": 12475,
+      "readmeSha": "c769c342eea56159325d22ec068e49ab71fc08c5",
+      "category": "Design Systems & UI",
+      "name": "Bootstrap",
+      "description": "Front-end toolkit for responsive web interfaces.",
+      "scenario": "duplicate",
+      "expectedExceptions": []
+    },
+    {
+      "repository": "reactjs/react.dev",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 197822,
+        "license": {
+          "spdx_id": "CC-BY-4.0"
+        },
+        "pushed_at": "2026-12-01T17:41:16Z"
+      },
+      "readmePath": "README.md",
+      "readmeLength": 3150,
+      "readmeSha": "fb9ce3dc9370f29cf9ac93b0a57bfa01a36977c8",
+      "category": "Education & EdTech",
+      "name": "React documentation",
+      "description": "Documentation website for learning React.",
+      "scenario": "missing-evidence",
+      "expectedExceptions": []
+    },
+    {
+      "repository": "pallets/flask",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 12227,
+        "license": {
+          "spdx_id": "BSD-3-Clause"
+        },
+        "pushed_at": "2026-10-30T15:05:22Z"
+      },
+      "readmePath": "README.md",
+      "readmeLength": 1638,
+      "readmeSha": "64f56cac4f9d60020a39b9c2f803b1846796cf6d",
+      "category": "Backend & APIs",
+      "name": "Flask",
+      "description": "Python framework for building web applications.",
+      "scenario": "wrong-category",
+      "expectedExceptions": []
+    },
+    {
+      "repository": "denoland/deno",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 259986,
+        "license": {
+          "spdx_id": "MIT"
+        },
+        "pushed_at": "2026-12-03T13:14:42Z"
+      },
+      "readmePath": "README.md",
+      "readmeLength": 3803,
+      "readmeSha": "8173eb951062916cc112a8fb7c0e120b1c945975",
+      "category": "Operating Systems & Systems Programming",
+      "name": "Deno",
+      "description": "Runtime for JavaScript and TypeScript applications.",
+      "scenario": "unchecked-consent",
+      "expectedExceptions": []
+    },
+    {
+      "repository": "jquery/jquery",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 36942,
+        "license": {
+          "spdx_id": "MIT"
+        },
+        "pushed_at": "2026-12-02T15:34:57Z"
+      },
+      "readmePath": "README.md",
+      "readmeLength": 15041,
+      "readmeSha": "26e1a2d26e53b8ff3d78baa17d4de870a888c1d6",
+      "category": "Dev Tools & Libraries",
+      "name": "jQuery",
+      "description": "JavaScript library for DOM operations and events.",
+      "scenario": "quality-review",
+      "expectedExceptions": []
+    },
+    {
+      "repository": "microsoft/TypeScript",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 2938062,
+        "license": {
+          "spdx_id": "Apache-2.0"
+        },
+        "pushed_at": "2026-12-03T18:42:44Z"
+      },
+      "readmePath": "README.md",
+      "readmeLength": 2789,
+      "readmeSha": "7b8798935325f17edb0c2cb3a6efd372490dc798",
+      "category": "Dev Tools & Libraries",
+      "name": "TypeScript",
+      "description": "Typed language extending JavaScript with static checking.",
+      "scenario": "file-link",
+      "expectedExceptions": []
+    },
+    {
+      "repository": "python/cpython",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 921785,
+        "license": {
+          "spdx_id": "NOASSERTION"
+        },
+        "pushed_at": "2026-12-03T18:25:26Z"
+      },
+      "readmePath": "README.rst",
+      "readmeLength": 8914,
+      "readmeSha": "b3058f63c27a1201670a2a6a0e0dfea38e43d048",
+      "category": "Operating Systems & Systems Programming",
+      "name": "CPython",
+      "description": "Reference implementation of the Python programming language.",
+      "scenario": "alternate-readme",
+      "expectedExceptions": []
+    }
+  ]
+}

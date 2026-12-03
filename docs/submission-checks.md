@@ -62,3 +62,7 @@ Public metadata and README lengths fetched on 2026-12-04 IST. These repositories
 | [atom/atom](https://github.com/atom/atom) | EX001 |
 | [octocat/Hello-World](https://github.com/octocat/Hello-World) | EX002, EX004 |
 | [microsoft/vscode](https://github.com/microsoft/vscode) | No metadata exception; human review still required. |
+
+## Ten-scenario regression replay
+
+Ten additional real repository metadata snapshots drive isolated PR and issue-form scenarios. The scenarios include archived and inactive repositories, duplicates, missing evidence, mismatched category, unchecked consent, vague evidence, file URLs and alternate README formats. Form answers are synthetic, never public submissions. Run `node scripts/ten-repository-dry-runs.test.cjs` locally. CI repeats the four regression scripts ten times; this tests repeatability, not real application functionality or creator affiliation.
