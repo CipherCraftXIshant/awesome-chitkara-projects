@@ -1,0 +1,44 @@
+# Submission checks and troubleshooting
+
+## First-time contributor dry run
+
+1. Open the project suggestion form (no fork required), or fork the repository and add one line under an existing README category.
+2. A normal PR must change README.md only and use the exact title `Add Project Name`.
+3. Fill the project URL, exact category, Chitkara affiliation, setup/demo evidence and usefulness fields. Tick confirmation.
+4. Catalog validation reports a line number and stable error code; intake triage adds relevant labels and keeps a single updated feedback comment.
+5. A maintainer reviews eligibility, safety, original contribution and actual functionality. No bot approval or auto-merge is implied.
+
+## Error codes
+
+| Code | What to fix |
+| --- | --- |
+| CAT001 / CAT007 | Correct the Contents anchor or synchronize Contents with categories. |
+| CAT002 | Follow the one-line Markdown format. |
+| CAT003 | Link the public repository homepage, not a file, download or query. |
+| CAT004 | Remove the duplicate; edit the existing entry instead. |
+| CAT005 | Write an objective 15–240 character sentence with an uppercase start and final period. |
+| CAT006 | Restore configured category headings; propose new categories through the form. |
+| INT001 | Fill the named missing evidence field. |
+| INT002 | Use a supported direct HTTPS repository URL. |
+| INT003 | Choose an exact existing category name. |
+| INT004 / INT005 | Supply the project name and correctly formatted description. |
+| INT006 | Confirm consent, originality and privacy. |
+| PR001 | Submit exactly one new project. |
+| PR002 | Do not edit or remove existing entries in a submission PR. |
+| PR003 | Change README.md only for a normal addition. |
+| PR004 | Match the exact title to the project name: Add Project Name. |
+| PR005 / PR006 | Match the URL and category in the body to the README. |
+| PR007 | Append the entry to the bottom of its category. |
+
+## Maintainer operations
+
+- `catalog-validation`: read-only PR validation and offline regression fixtures.
+- `intake-triage`: trusted main checkout, managed labels and a single intake feedback comment; no submitted code execution.
+- `awesome-lint`: existing strict Awesome Markdown lint.
+- `link-check`: existing link checker.
+- `stale`: inactivity reminders with exemptions for active review.
+- `delete-merged-branch`: guarded same-repository branch cleanup.
+
+Run the intake-triage workflow manually to sync the managed labels. It never deletes unrelated repository labels. The statuses are advisory, not an eligibility decision. A GitHub API error is not proof that a project is malicious.
+
+To add a category, update README Contents and headings, .github/categories.json, .github/labels.json, the suggestion form and the guide in one maintenance PR. Run the offline tests before merging. Test fixtures use fictional sample names only within the test script, never as public catalog entries.

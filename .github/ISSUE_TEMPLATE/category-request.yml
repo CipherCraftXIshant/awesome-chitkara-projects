@@ -1,0 +1,26 @@
+name: "Request a category"
+description: "Propose a category not covered by the existing directory."
+title: "Category: "
+labels: ["category request"]
+body:
+  - type: input
+    id: category
+    attributes:
+      label: "Proposed category"
+      description: "Use a concise descriptive name."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: "Why it is needed"
+      description: "Explain why existing categories do not fit."
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: "Potential projects"
+      description: "Provide public examples if available; no private data."
+    validations:
+      required: false

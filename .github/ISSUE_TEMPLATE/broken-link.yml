@@ -1,0 +1,38 @@
+name: "Report a broken entry"
+description: "Report a moved, archived or inaccessible project."
+title: "Fix entry: "
+labels: ["maintenance"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: "Listed project URL"
+      description: "Copy the current URL from README.md."
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: "Problem"
+      description: "Choose what happened."
+      options:
+        - "Broken or moved link"
+        - "Archived or deleted project"
+        - "Documentation missing"
+        - "Other maintenance problem"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Evidence"
+      description: "Describe what you checked and when."
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: "Replacement URL"
+      description: "If the project moved, provide the public replacement URL."
+    validations:
+      required: false

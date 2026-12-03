@@ -8,7 +8,7 @@ This independent list welcomes students, alumni and faculty from both campuses a
 
 1. Check the [current list](README.md) for duplicates.
 2. Fork the repository and open README.md for editing. On GitHub, the pencil icon lets you propose an edit without installing Git.
-3. Add one line at the bottom of the best matching category:
+3. Add one line at the bottom of the best matching category. For a normal project PR, change only README.md:
 
    ```markdown
    - [Project Name](https://github.com/student/project) - Objective description of what the project does.
@@ -17,11 +17,11 @@ This independent list welcomes students, alumni and faculty from both campuses a
 4. Open a pull request titled `Add Project Name`. Complete the template with your affiliation, setup/demo evidence, and why the project is useful.
 5. Respond to review feedback on the same pull request.
 
-Not ready to open a pull request? Use the [project suggestion form](https://github.com/smresponsibilities/awesome-chitkara-projects/issues/new?template=project-suggestion.md). A maintainer can help you with the first contribution. Suggesting someone else's work requires their knowledge and consent.
+Not ready to open a pull request? Use the [project suggestion form](https://github.com/smresponsibilities/awesome-chitkara-projects/issues/new?template=project-suggestion.yml). A maintainer can help you with the first contribution. Suggesting someone else's work requires their knowledge and consent.
 
 ## Categories
 
-Use an existing section where possible. If the appropriate category is not yet in the README, propose it in the same PR and update the contents links. Empty categories are intentional placeholders during the community launch; do not add fictional examples as entries.
+Use an existing section where possible. If the appropriate category is not yet in the README, use the [category request form](https://github.com/smresponsibilities/awesome-chitkara-projects/issues/new?template=category-request.yml) before submitting. Maintainers synchronize the category registry, issue form and Contents. Empty categories are intentional placeholders during the community launch; do not add fictional examples as entries.
 
 | Category | Examples of suitable work |
 | --- | --- |
@@ -78,13 +78,19 @@ List each project once, under its primary purpose. If the project won an award, 
 - **Maintained or complete:** Meaningful activity within the past 12 months, or evidence that the project is complete and still usable. Archived or broken projects are not normally eligible.
 - **License:** An explicit source license is encouraged. A public repository without a license may be listed, but readers must not assume they have permission to reuse its code.
 
-Entries must have a direct repository link, a concise objective description beginning with a capital letter and ending with a period, and no marketing claims. Do not use referral links, star counts or unsupported benchmark claims.
+Entries must have a direct repository homepage on GitHub, GitLab, Codeberg or Bitbucket (HTTPS, no file path, query or fragment), a concise objective description of 15–240 characters beginning with a capital letter and ending with a period, and no marketing claims. If hosted elsewhere, use the contribution help form for manual review. Do not use referral links, star counts or unsupported benchmark claims.
+
+## Before you submit
+
+Copy the exact category heading into the PR template. Fill every field, including creator affiliation and setup evidence, and tick the confirmation checkbox. Use `Add Project Name` as the exact title, matching the README entry. If you only have a suggestion, the issue form requires the same evidence and an objective one-line description but needs no fork or code edit.
+
+Run `node scripts/catalog.test.cjs` and `node scripts/validate-catalog.cjs` locally (Node.js 22; no dependencies needed). If CI fails, open the catalog-validation run and read its numbered error and suggested fix. See [the submission troubleshooting guide](docs/submission-checks.md) or [request help](https://github.com/smresponsibilities/awesome-chitkara-projects/issues/new?template=contribution-help.yml).
 
 ## Review and maintenance
 
 One project per ordinary submission PR. Maintainers may group housekeeping changes or initial catalog setup in a separate clearly labeled PR. Maintainer-owned projects follow the same eligibility and evidence requirements as all other projects; invite independent review of these entries.
 
-Maintainers check the repository, affiliation, setup instructions, entry format and duplicate links. Reviewers should be able to explain what makes each project worth recommending, rather than accepting every eligible repository. Running the project is preferred where practical; a documented public demo or release can support the review. Automated checks cover formatting and links, not affiliation, originality or runtime correctness.
+Maintainers check the repository, affiliation, setup instructions, entry format and duplicate links. Reviewers should be able to explain what makes each project worth recommending, rather than accepting every eligible repository. Running the project is preferred where practical; a documented public demo or release can support the review. Automated checks cover formatting, duplicates, PR metadata and links. Intake triage additionally checks public GitHub repository metadata and README availability; other hosts and transient errors receive manual review. Neither automated process proves affiliation, originality, safety or runtime correctness.
 
 - Run `npx --yes awesome-lint README.md` locally if you have Node.js installed.
 - GitHub Actions runs awesome-lint on pushes to main and pull requests.

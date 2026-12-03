@@ -1,0 +1,252 @@
+[
+  {
+    "name": "suggestion",
+    "color": "0e8a16",
+    "description": "Project submitted through the suggestion form"
+  },
+  {
+    "name": "maintenance",
+    "color": "d4c5f9",
+    "description": "Correction, removal or broken entry"
+  },
+  {
+    "name": "category request",
+    "color": "c2e0c6",
+    "description": "Propose a new project category"
+  },
+  {
+    "name": "security",
+    "color": "b60205",
+    "description": "Security or privacy maintenance"
+  },
+  {
+    "name": "stale",
+    "color": "ededed",
+    "description": "Inactive item awaiting follow-up"
+  },
+  {
+    "name": "submission",
+    "color": "1d76db",
+    "description": "Pull request adding one project"
+  },
+  {
+    "name": "status: needs details",
+    "color": "d93f0b",
+    "description": "Intake needs actionable corrections"
+  },
+  {
+    "name": "status: manual review",
+    "color": "fbca04",
+    "description": "Needs a human to review evidence or eligibility"
+  },
+  {
+    "name": "status: intake complete",
+    "color": "0e8a16",
+    "description": "Intake complete; not approval"
+  },
+  {
+    "name": "category: Web Apps",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Mobile Apps",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Desktop Apps & Tools",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Backend & APIs",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Cloud & DevOps",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: AI & Machine Learning",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Generative AI & Agents",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Computer Vision",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Natural Language Processing",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Data Science & Analytics",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Data Engineering & Databases",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Cybersecurity & Privacy",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Blockchain & Web3",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Networking & Communications",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Operating Systems & Systems Programming",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Dev Tools & Libraries",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Open Source & Tooling",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: IoT & Hardware",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Embedded Systems & Electronics",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Robotics & Automation",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Mechanical & Automotive Engineering",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Civil Engineering & Architecture",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Energy & Sustainability",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Agriculture & Food Technology",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Biotechnology & Life Sciences",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Healthcare & Assistive Technology",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Pharmacy & Pharmaceutical Research",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Games",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: AR VR & XR",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Computer Graphics & Animation",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Design Systems & UI",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Media & Creative Technology",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Education & EdTech",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Campus & Community",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Business & Entrepreneurship",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Finance & FinTech",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: E-commerce & Retail",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Hospitality & Tourism",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Social Impact & Accessibility",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Hackathon Winners",
+    "color": "bfdadc",
+    "description": "Project category"
+  },
+  {
+    "name": "category: Research & Academic",
+    "color": "bfdadc",
+    "description": "Project category"
+  }
+]

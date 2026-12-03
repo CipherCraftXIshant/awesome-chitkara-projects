@@ -4,7 +4,7 @@ A curated list of public software and technical projects built by Chitkara Unive
 
 Discover fellow builders across the Punjab and Himachal Pradesh campuses. The directory is open for its first community submissions.
 
-[Add your project](CONTRIBUTING.md) · [Suggest a project](https://github.com/smresponsibilities/awesome-chitkara-projects/issues/new?template=project-suggestion.md) · [Browse contributions](https://github.com/smresponsibilities/awesome-chitkara-projects/pulls)
+[Add your project](CONTRIBUTING.md) · [Suggest a project](https://github.com/smresponsibilities/awesome-chitkara-projects/issues/new?template=project-suggestion.yml) · [Browse contributions](https://github.com/smresponsibilities/awesome-chitkara-projects/pulls)
 
 ## Contents
 

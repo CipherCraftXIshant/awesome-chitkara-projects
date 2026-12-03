@@ -1,0 +1,26 @@
+name: "Improve the directory"
+description: "Suggest improvements to documentation, UX or automation."
+title: "Improve: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Current problem"
+      description: "What is difficult or missing?"
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Suggested improvement"
+      description: "Describe the desired change."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Examples or evidence"
+      description: "Optional public examples or screenshots."
+    validations:
+      required: false

@@ -1,6 +1,6 @@
 # Security Policy
 
-This repository is a curated list of links. It contains no application code, so the classic vulnerability classes (injection, auth bypass, dependency exploits) do not apply here. The risks that do exist are about **what this list points to**, not what it contains.
+This repository is a curated list of links with GitHub Actions and submission-validation scripts. Risks include compromised linked projects, unsafe automation, dependency vulnerabilities, and untrusted issue or PR content. The write-capable intake workflow must only execute trusted main-branch code. Never execute code from a submitted project in a privileged workflow.
 
 ## What to report
 

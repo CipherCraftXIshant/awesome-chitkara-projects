@@ -1,0 +1,106 @@
+name: "Suggest a project"
+description: "Recommend a public project without opening a pull request."
+title: "Suggest project: "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for contributing! No Git experience needed. Please use only public evidence and obtain the creator's consent."
+  - type: input
+    id: project
+    attributes:
+      label: "Project name"
+      description: "Use the actual project name."
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: "Project repository"
+      description: "Direct public HTTPS repository homepage."
+      placeholder: "https://github.com/owner/repo"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Category"
+      description: "Choose the primary category. Request another category separately."
+      options:
+        - "Web Apps"
+        - "Mobile Apps"
+        - "Desktop Apps & Tools"
+        - "Backend & APIs"
+        - "Cloud & DevOps"
+        - "AI & Machine Learning"
+        - "Generative AI & Agents"
+        - "Computer Vision"
+        - "Natural Language Processing"
+        - "Data Science & Analytics"
+        - "Data Engineering & Databases"
+        - "Cybersecurity & Privacy"
+        - "Blockchain & Web3"
+        - "Networking & Communications"
+        - "Operating Systems & Systems Programming"
+        - "Dev Tools & Libraries"
+        - "Open Source & Tooling"
+        - "IoT & Hardware"
+        - "Embedded Systems & Electronics"
+        - "Robotics & Automation"
+        - "Mechanical & Automotive Engineering"
+        - "Civil Engineering & Architecture"
+        - "Energy & Sustainability"
+        - "Agriculture & Food Technology"
+        - "Biotechnology & Life Sciences"
+        - "Healthcare & Assistive Technology"
+        - "Pharmacy & Pharmaceutical Research"
+        - "Games"
+        - "AR VR & XR"
+        - "Computer Graphics & Animation"
+        - "Design Systems & UI"
+        - "Media & Creative Technology"
+        - "Education & EdTech"
+        - "Campus & Community"
+        - "Business & Entrepreneurship"
+        - "Finance & FinTech"
+        - "E-commerce & Retail"
+        - "Hospitality & Tourism"
+        - "Social Impact & Accessibility"
+        - "Hackathon Winners"
+        - "Research & Academic"
+    validations:
+      required: true
+  - type: textarea
+    id: affiliation
+    attributes:
+      label: "Chitkara affiliation"
+      description: "Student, alumni or faculty; public evidence or creator attestation. Do not include student IDs or private contact details."
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: "Setup or demo evidence"
+      description: "Link to setup instructions, a release, demo or reproducible build."
+    validations:
+      required: true
+  - type: textarea
+    id: usefulness
+    attributes:
+      label: "Why it is useful"
+      description: "What could another student learn from or use in this project?"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "One-line description"
+      description: "15–240 characters. Begin with uppercase and end with a period."
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Confirmation"
+      options:
+        - {"label":"I confirm consent, originality and privacy.","required":true}

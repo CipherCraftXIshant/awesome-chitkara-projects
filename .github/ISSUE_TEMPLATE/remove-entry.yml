@@ -1,0 +1,26 @@
+name: "Request removal or correction"
+description: "Request a correction or removal of a listed project."
+title: "Remove or correct: "
+labels: ["maintenance"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: "Listed project URL"
+      description: "The public URL in the directory."
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: "Requested change and reason"
+      description: "Do not include private details or security evidence. Use the security policy for sensitive reports."
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: "Replacement URL"
+      description: "Optional corrected public URL."
+    validations:
+      required: false

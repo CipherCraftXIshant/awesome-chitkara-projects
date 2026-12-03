@@ -1,26 +1,27 @@
-## Summary
+<!-- For a project submission use the exact title: Add Project Name. Add one line to README.md only. For maintenance PRs, replace this template with a short summary and test notes. -->
 
-<!-- For a project addition, use the title: Add Project Name. For maintenance, describe the change and skip irrelevant items. -->
+### Project repository
 
-**Project repository:**
+<!-- Direct public HTTPS URL, e.g. https://github.com/owner/repo -->
 
-**Category:**
+### Category
 
-**Chitkara affiliation (student, alumni, or faculty):**
+<!-- Copy the exact heading from Contents. -->
 
-**Public affiliation evidence or creator attestation:**
+### Chitkara affiliation
 
-**Setup instructions / demo / release:**
+<!-- Student, alumni or faculty; public evidence or creator attestation. Do not post student IDs. -->
 
-**Why another student would find this useful:**
+### Setup or demo evidence
 
-### Checklist for project additions
+<!-- Link to README setup, release, demo or reproducible build. -->
 
-- [ ] The creator is affiliated with Chitkara University and consents to the listing.
-- [ ] The repository is public and contains original, functional source code.
-- [ ] Its README documents setup or reproduction and known limitations.
-- [ ] It is maintained or demonstrably complete.
-- [ ] I added one entry to the appropriate category and updated Contents if I created a category.
-- [ ] The description is objective, starts with a capital letter and ends with a period.
-- [ ] I checked for duplicates and read [CONTRIBUTING.md](CONTRIBUTING.md).
-- [ ] I have not included private student details, secrets or unsupported claims.
+### Why it is useful
+
+<!-- Explain what another student can learn from or use. -->
+
+### Confirmation
+
+- [ ] I confirm consent, originality and privacy.
+
+<!-- Before submitting: one new entry at the bottom of its category; no duplicate links; objective description starting uppercase and ending with a period. CI reports the exact fixes if needed. -->
