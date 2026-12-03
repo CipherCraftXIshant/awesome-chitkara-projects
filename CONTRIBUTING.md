@@ -108,7 +108,7 @@ Maintainers check, in order:
 4. The repository itself: public, real code, README present, not archived, not a fork-without-work.
 5. Affiliation statement.
 
-A "request changes" review is normal, not a rejection. Fix the notes, push to the same branch, and the same pull request updates. Reviews may take 3 to 7 days; do not open a draft pull request as a placeholder.
+A "request changes" review is normal, not a rejection. Fix the notes, push to the same branch, and the same pull request updates. Reviews may take 3 to 7 days; do not open a draft pull request as a placeholder. Questions about whether something belongs on the list are better asked in GitHub Discussions than in issues.
 
 ## After the merge
 

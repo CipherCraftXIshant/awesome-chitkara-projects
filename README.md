@@ -1,5 +1,9 @@
 # Awesome Chitkara Projects [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
+<p align="center">
+  <a href="https://github.com/smresponsibilities/awesome-chitkara-projects"><img src="media/logo.svg" width="160" alt="Chitkara University project monogram"></a>
+</p>
+
 A curated list of awesome projects built by students, alumni and faculty of Chitkara University. Every entry is a real, public, runnable project. The list is a curation of the best, not a collection of everything.
 
 > Only awesome is awesome. If you would not personally recommend the project to a junior, leave it out. — the awesome manifesto
@@ -9,6 +13,7 @@ A curated list of awesome projects built by students, alumni and faculty of Chit
 - [How to add your project](#how-to-add-your-project)
 - [Web Apps](#web-apps)
 - [Mobile Apps](#mobile-apps)
+- [Cloud & DevOps](#cloud--devops)
 - [AI & Machine Learning](#ai--machine-learning)
 - [Blockchain & Web3](#blockchain--web3)
 - [Data Science & Analytics](#data-science--analytics)
@@ -17,8 +22,10 @@ A curated list of awesome projects built by students, alumni and faculty of Chit
 - [Games](#games)
 - [Dev Tools & Libraries](#dev-tools--libraries)
 - [Design Systems & UI](#design-systems--ui)
+- [Open Source & Tooling](#open-source--tooling)
 - [Hackathon Winners](#hackathon-winners)
 - [Research & Academic](#research--academic)
+- [Related lists](#related-lists)
 
 ## How to add your project
 
@@ -41,6 +48,10 @@ Anything failing the criteria is not listed, no matter how impressive the demo l
 <!-- - [Project Name](https://github.com/user/repo) - One-line description of the project. -->
 
 ## Mobile Apps
+
+<!-- - [Project Name](https://github.com/user/repo) - One-line description of the project. -->
+
+## Cloud & DevOps
 
 <!-- - [Project Name](https://github.com/user/repo) - One-line description of the project. -->
 
@@ -76,6 +87,10 @@ Anything failing the criteria is not listed, no matter how impressive the demo l
 
 <!-- - [Project Name](https://github.com/user/repo) - One-line description of the project. -->
 
+## Open Source & Tooling
+
+<!-- - [Project Name](https://github.com/user/repo) - One-line description of the project. -->
+
 ## Hackathon Winners
 
 <!-- - [Project Name](https://github.com/user/repo) - One-line description of the project. -->
@@ -83,6 +98,11 @@ Anything failing the criteria is not listed, no matter how impressive the demo l
 ## Research & Academic
 
 <!-- - [Project Name](https://github.com/user/repo) - One-line description of the project. -->
+
+## Related lists
+
+- [Awesome](https://github.com/sindresorhus/awesome) - The canonical list of awesome lists, home of the format this repo follows.
+- [Awesome Selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) - Self-hosted software and web services, a favourite source of inspiration for student infrastructure projects.
 
 ## Contributing
 

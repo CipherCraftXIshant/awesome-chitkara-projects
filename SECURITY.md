@@ -11,7 +11,7 @@ This repository is a curated list of links. It contains no application code, so 
 
 ## How to report
 
-Do not open a public issue for active abuse. Email the maintainers at **[INSERT CONTACT EMAIL]** and include:
+Do not open a public issue for active abuse. Email the maintainers at **shivammahajan.mail@gmail.com** and include:
 
 1. The repository URL and the entry line from `README.md`.
 2. What you observed and why you believe it is malicious or compromised (screenshots or commit hashes help).
