@@ -70,3 +70,7 @@ Ten additional real repository metadata snapshots drive isolated PR and issue-fo
 ## Regression isolation and PR feedback
 
 Repository dry runs generate independent catalogs with 0, 1 and 5 entries per category. Catalog growth tests also cover 20 entries in every category, existing duplicates, removals, reordering, hidden entries and malicious URL syntax. The candidate README is validated separately, never reused as a synthetic fixture. PR intake runs after the read-only catalog workflow completes, fetching the current PR through the API and ignoring stale or unrelated runs. No PR artifacts or PR code are executed with write permissions. Maintainers can manually rerun intake with a PR number. `CAT008` identifies hidden catalog content.
+
+## Stress checks
+
+Main-branch CI and manual validation run 100 full cycles with different deterministic seeds; PR CI runs ten to keep contribution checks fast. Each cycle checks the existing suites plus ten seeded assertions across varied categories, catalog sizes and line endings. Failures print the exact seed, suite and error. Synthetic fixtures never become directory entries. Duplicate suggestions now receive CAT004 against the trusted main README; failed PR validation receives PR009, duplicate form headings INT008, and markup or secondary links in entries CAT009. The bot's labels are advisory, not permission to merge.

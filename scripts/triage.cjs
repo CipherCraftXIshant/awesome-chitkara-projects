@@ -1,8 +1,9 @@
 "use strict";
-const {intake,metadataAdvice,qualityAdvice}=require("./catalog-rules.cjs");
+const {catalog,intake,metadataAdvice,qualityAdvice}=require("./catalog-rules.cjs");
+const fs=require("node:fs");
 const categories=require("../.github/categories.json");
 const labelConfig=require("../.github/labels.json");
-module.exports=async function({github,context,core}){
+module.exports=async function({github,context,core,catalogText}){
   const {owner,repo}=context.repo,scope={owner,repo};
   const desired=new Map(labelConfig.map(x=>[x.name,x]));
   async function ensure(names){
@@ -34,6 +35,19 @@ module.exports=async function({github,context,core}){
     return;
   }
   const result=intake(item.body,categories,kind),errors=result.errors.map(x=>x.code+": "+x.message),warnings=qualityAdvice(result.fields),exceptions=[];
+  // Use only trusted main checkout, never a PR artifact or contributor code.
+  if(kind==="suggestion"&&result.url){
+    try{
+      const index=catalog(catalogText??fs.readFileSync("README.md","utf8"),categories);
+      if(index.errors.length)warnings.push("The current directory could not be validated. A maintainer must check for duplicates.");
+      else if(index.entries.some(e=>e.key===result.url.key))errors.push("CAT004: This repository is already listed. Request a correction instead of adding a duplicate.");
+    }catch(e){warnings.push("The current directory could not be checked. A maintainer must check for duplicates.")}
+  }
+  const validation=context.payload.validation_conclusion;
+  if(pr&&validation&&validation!=="success"){
+    if(validation==="failure")errors.push("PR009: The read-only catalog validation failed. Open the Checks tab for the exact error and fix it before review.");
+    else warnings.push("The catalog validation did not finish successfully. Rerun the checks before review.");
+  }
   const request=(result.fields["Exception context"]||"").trim();
   if(request&&!/^(?:_?no response_?|none|n\/a)$/i.test(request))exceptions.push("EX005: An exception was requested. A maintainer must review its evidence.");
   if(result.url&&result.url.host==="github.com"){

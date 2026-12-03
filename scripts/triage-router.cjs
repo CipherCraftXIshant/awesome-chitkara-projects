@@ -19,6 +19,6 @@ module.exports=async function route({github,context,core},handler=triage){
     if(run&&(pr.head.sha!==run.head_sha||pr.head.repo?.full_name!==run.head_repository.full_name||pr.head.ref!==run.head_branch)){core.info("Skipping stale or unrelated PR #"+number);continue;}
     // A run result is untrusted for approval. Only use it to trigger a fresh review.
     // Never download artifacts or execute the PR's code here.
-    await handler({github,core,context:{...context,repo:scope,eventName:"pull_request_target",payload:{pull_request:pr}}});
+    await handler({github,core,context:{...context,repo:scope,eventName:"pull_request_target",payload:{pull_request:pr,validation_conclusion:run?.conclusion}}});
   }
 };

@@ -1,6 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const triage=require("./triage.cjs");
+const {makeCatalog,append,entry}=require("./test-fixtures.cjs");
+const categories=require("../.github/categories.json");
 const config=require("../.github/labels.json");
 const category="Web Apps";
 const body=[
@@ -29,12 +31,13 @@ function fixture(){
     get:async()=>{if(failure)throw err(failure);return {data:metadata}},
     getReadme:async()=>{if(readmeFailure)throw err(readmeFailure);return {data:{}}}
   }}};
-  const invoke=async(event,content,title,extra={})=>{
+  let catalogText=makeCatalog(categories,0);
+  const invoke=async(event,content,title,extra={},validation)=>{
     const item={number:99,state:"open",title,body:content,...extra};
-    const payload=event==="issues"?{issue:item}:event==="pull_request_target"?{pull_request:item}:{};
-    await triage({github,context:{repo:{owner:"example",repo:"catalog"},eventName:event,payload},core:{info(){}}});
+    const payload=event==="issues"?{issue:item}:event==="pull_request_target"?{pull_request:item,validation_conclusion:validation}:{};
+    await triage({github,catalogText,context:{repo:{owner:"example",repo:"catalog"},eventName:event,payload},core:{info(){}}});
   };
-  return {labels,applied,comments,invoke,setMetadata:x=>metadata=x,setFailure:x=>failure=x,setReadmeFailure:x=>readmeFailure=x};
+  return {labels,applied,comments,invoke,setCatalog:x=>catalogText=x,setMetadata:x=>metadata=x,setFailure:x=>failure=x,setReadmeFailure:x=>readmeFailure=x};
 }
 (async()=>{
   const f=fixture();
@@ -105,5 +108,27 @@ function fixture(){
   await g.invoke("issues","","Fix entry: Example Project");
   assert.ok(g.applied.has("maintenance"));assert.equal(g.comments.length,0);
   console.log("PASS maintenance routing does not require project intake");
-  console.log("14 intake integration tests passed");
+  const h=fixture();
+  h.setCatalog(append(makeCatalog(categories,1),category,entry("Existing project","https://github.com/example/project")));
+  await h.invoke("issues",body,"Suggest project: Example Project");
+  assert.ok(h.applied.has("status: needs details"));
+  assert.match(h.comments[0].body,/CAT004/);
+  console.log("PASS existing catalog duplicate suggestion blocked");
+  h.setCatalog(makeCatalog(categories,1));
+  await h.invoke("issues",body,"Suggest project: Example Project");
+  assert.ok(h.applied.has("status: intake complete"));
+  console.log("PASS duplicate status clears when no longer listed");
+  await h.invoke("pull_request_target",body,"Add Example Project",{},"failure");
+  assert.ok(h.applied.has("status: needs details"));
+  assert.match(h.comments[0].body,/PR009/);
+  console.log("PASS failed PR validation cannot receive complete intake label");
+  await h.invoke("pull_request_target",body,"Add Example Project",{},"cancelled");
+  assert.ok(h.applied.has("status: manual review"));
+  console.log("PASS cancelled validation requires review");
+  await h.invoke("pull_request_target",body,"Add Example Project",{},"success");
+  assert.ok(h.applied.has("status: intake complete"));
+  assert.doesNotMatch(h.comments[0].body,/PR009/);
+  assert.equal(h.comments.length,1);
+  console.log("PASS corrected PR status reconciles without duplicate comment");
+  console.log("19 intake integration tests passed");
 })().catch(e=>{console.error(e);process.exitCode=1});

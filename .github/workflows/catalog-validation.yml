@@ -18,7 +18,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout merge candidate
         uses: actions/checkout@v4
@@ -41,20 +41,10 @@ jobs:
         run: node scripts/catalog-state.test.cjs
       - name: Test trusted intake event routing
         run: node scripts/triage-router.test.cjs
-      - name: Repeat regression dry run ten times
+      - name: Repeat full regression suite with varied seeds
         shell: bash
-        run: |
-          set -euo pipefail
-          for cycle in {1..10}; do
-            echo "::group::Regression repetition $cycle/10"
-            node scripts/catalog.test.cjs
-            node scripts/triage.test.cjs
-            node scripts/real-repositories.test.cjs
-            node scripts/ten-repository-dry-runs.test.cjs
-            node scripts/catalog-state.test.cjs
-            node scripts/triage-router.test.cjs
-            echo "::endgroup::"
-            echo "PASS repetition $cycle/10"
-          done
+        env:
+          CYCLES: ${{ github.event_name == 'pull_request' && '10' || '100' }}
+        run: node scripts/regression-repeat.cjs "$CYCLES"
       - name: Validate catalog and submission metadata
         run: node scripts/validate-catalog.cjs
