@@ -40,7 +40,7 @@ function catalog(text,categories){
     if(!url){errors.push({code:"CAT003",line:i+1,message:"Use a direct HTTPS repository homepage on GitHub, GitLab, Codeberg or Bitbucket; remove file paths, queries and fragments. For another host, use the suggestion form."});continue}
     if(seen.has(url.key))errors.push({code:"CAT004",line:i+1,message:"This repository is already listed. Update or move its existing entry instead of adding a duplicate."});
     seen.add(url.key);
-    if(!m[1].trim())errors.push({code:"CAT010",line:i+1,message:"Give the project a visible name."});
+    if(!m[1].replace(/[\p{Cf}\p{Cc}\s]/gu,"").trim())errors.push({code:"CAT010",line:i+1,message:"Give the project a visible name."});
     if(/[<>]|\[[^\]]*\]\(|!\[|https?:\/\//i.test(m[1]+" "+m[3]))errors.push({code:"CAT009",line:i+1,message:"Use plain project names and descriptions; keep the repository link as the only link in the entry."});
     if(!descriptionOK(m[3]))errors.push({code:"CAT005",line:i+1,message:"Write an objective 15–240 character description beginning with an uppercase letter and ending with a period."});
     entries.push({name:m[1],url:m[2],key:url.key,category:section,line:i+1,raw:line});
@@ -60,15 +60,19 @@ function fields(body){
       if(!fence){fence={char,length};continue}
       if(char===fence.char&&length>=fence.length&&!boundary[2].trim()){fence=null;continue}
     }
-    if(fence){if(current&&current!=="Confirmation")result[current]+=(result[current]?"\n":"")+line;continue}
+    if(fence){if(["Setup or demo evidence","Original contribution and verification","Why it is useful"].includes(current))result[current]+=(result[current]?"\n":"")+line;continue}
     const h=/^### (.+?)\s*$/.exec(line);
     if(h){current=h[1];if(Object.hasOwn(result,current)){duplicates.add(current);result[current]+="\n"}else result[current]="";continue}
     if(current)result[current]+=(result[current]?"\n":"")+line;
   }
-  return {values:Object.fromEntries(Object.entries(result).map(([k,v])=>[k,v.trim()])),duplicates};
+  return {values:Object.fromEntries(Object.entries(result).map(([k,v])=>[k,k==="Confirmation"?v.replace(/^(?:[ \t]*\r?\n)+/,"").trimEnd():v.trim()])),duplicates};
 }
 
-function filled(s){return !!s&&s.trim().length>=3&&!/^(?:no response|n\/a|none|tbd|todo|not applicable|coming soon|\. {0,1}\.|\.{2,}|<[^>]+>)$/i.test(s.trim().replace(/^[*_`]+|[*_`]+$/g,"").trim())}
+function filled(s){
+  if(!s)return false;
+  const value=s.trim().replace(/^[*_`]+|[*_`]+$/g,"").replace(/\p{Cf}/gu,"").trim();
+  return value.length>=3&&!/^(?:no response|n\/a|none|tbd|todo|not applicable|coming soon|\.\s*\.|\.*|<[^>]+>)$/i.test(value);
+}
 
 function intake(body,categories,kind){
   const parsed=fields(body),f=parsed.values,errors=[];
@@ -92,7 +96,7 @@ function intake(body,categories,kind){
     if(!descriptionOK(f["One-line description"]||""))error("INT005","Provide an objective description of 15–240 characters, starting uppercase and ending with a period.");
   }
   for(const name of ["Project repository","Category","Chitkara affiliation","Setup or demo evidence","Why it is useful","Original contribution and verification","AI assistance","Project name","One-line description","Exception context","Confirmation"])if(parsed.duplicates.has(name))error("INT008","Keep exactly one "+name+" section; combine your answers into it.");
-  if(!/^\s*-\s*\[[xX]\]\s+I confirm consent, originality and privacy\.\s*$/m.test(f.Confirmation||""))error("INT006","Tick the confirmation checkbox to confirm consent, originality and privacy.");
+  if(!/^ {0,3}-[ \t]+\[[xX]\][ \t]+I confirm consent, originality and privacy\.[ \t]*$/m.test(f.Confirmation||""))error("INT006","Tick the confirmation checkbox to confirm consent, originality and privacy.");
   return {errors,url,category:categories.includes(f.Category)?f.Category:null,fields:f};
 }
 

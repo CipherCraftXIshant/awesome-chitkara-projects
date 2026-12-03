@@ -28,7 +28,9 @@ module.exports=async function({github,context,core,catalogText}){
   const pr=context.payload.pull_request,item=pr||context.payload.issue;
   if(!item||item.state!=="open")return;
   const title=item.title||"";
-  const kind=pr?(/^Add\s+/i.test(title)?"pr":null):(/^Suggest project:/i.test(title)?"suggestion":null);
+  const formBody=item.body||"";
+  const hasProjectForm=/^### Project repository\s*$/m.test(formBody);
+  const kind=pr?(/^Add\s+/i.test(title)||hasProjectForm?"pr":null):(/^Suggest project:/i.test(title)||item.labels?.some(l=>l.name==="suggestion")?"suggestion":null);
   if(!kind){
     const labels=pr?[]:/^Fix entry:|^Remove or correct:/i.test(title)?["maintenance"]:/^Category:/i.test(title)?["category request"]:/^Help:/i.test(title)?["contribution help"]:[];
     if(labels.length){await ensure(labels);await github.rest.issues.addLabels({...scope,issue_number:item.number,labels})}

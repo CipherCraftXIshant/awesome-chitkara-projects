@@ -29,6 +29,21 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Checkout trusted base rules
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .trusted-base
+          persist-credentials: false
+      - name: Validate submission using trusted base code
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ -f .trusted-base/scripts/trusted-pr-check.cjs ]; then
+            node .trusted-base/scripts/trusted-pr-check.cjs
+          else
+            echo "::warning::Trusted check is not yet installed on the base revision; maintainer review required."
+          fi
       - name: Run contributor dry-run fixtures
         run: node scripts/catalog.test.cjs
       - name: Exercise label and feedback bot with mock GitHub API

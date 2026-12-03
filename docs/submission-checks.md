@@ -78,3 +78,7 @@ The former 100-cycle repeated regression job has been retired from CI. Focused v
 ## Contributor discovery audit
 
 Run `node scripts/discovery-audit.cjs` for 1,000 isolated scenario executions (100 challenge definitions crossed with ten persona/category contexts). The separate contributor-discovery workflow preserves scenarios, outcomes, defects and group totals as an Actions artifact. Ordinary catalog CI runs its focused tests once, not repeated loops. Discovery tests exercise the actual validator and intake/router code with mocked APIs. They do not establish real affiliation, originality, browser usability or live branch deletion. See docs/audits/discovery-method.md.
+
+## Further discovery rounds
+
+Round 2 challenges evidence formatting, trusted-base checks and stale/concurrent submissions across the contributor personas. Round 3 extracts the actual cleanup shell from its workflow and executes it with real local Git refs and mocked GitHub API responses, including a competing ref update. The trusted-base check reads the candidate as data; it does not prevent a contributor from modifying a workflow definition, so review/branch protection remain necessary. No live branch is deleted by the audit.
