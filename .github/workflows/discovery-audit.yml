@@ -24,6 +24,9 @@ jobs:
       - name: Round 3 — execute branch cleanup against disposable Git repositories
         if: always()
         run: node scripts/git-safety-audit.cjs
+      - name: Round 4 — actual Git concurrent merge conflicts and duplicates
+        if: always()
+        run: node scripts/git-concurrency-audit.cjs
       - name: Preserve full evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4

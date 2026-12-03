@@ -82,3 +82,5 @@ Run `node scripts/discovery-audit.cjs` for 1,000 isolated scenario executions (1
 ## Further discovery rounds
 
 Round 2 challenges evidence formatting, trusted-base checks and stale/concurrent submissions across the contributor personas. Round 3 extracts the actual cleanup shell from its workflow and executes it with real local Git refs and mocked GitHub API responses, including a competing ref update. The trusted-base check reads the candidate as data; it does not prevent a contributor from modifying a workflow definition, so review/branch protection remain necessary. No live branch is deleted by the audit.
+
+Round 4 creates disposable Git repositories, starts two independently valid contributor branches, merges one and exercises three outcomes for the second: distinct nonconflicting projects, a clean Git merge containing a logical duplicate, and a same-category merge conflict resolved by appending the second entry. Actual Git operations are local only; the trusted validator decides logical validity independently of Git's merge status.
