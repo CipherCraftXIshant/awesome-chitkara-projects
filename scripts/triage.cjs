@@ -44,9 +44,9 @@ module.exports=async function({github,context,core,catalogText}){
     }catch(e){warnings.push("The current directory could not be checked. A maintainer must check for duplicates.")}
   }
   const validation=context.payload.validation_conclusion;
-  if(pr&&validation&&validation!=="success"){
+  if(pr&&validation!=="success"){
     if(validation==="failure")errors.push("PR009: The read-only catalog validation failed. Open the Checks tab for the exact error and fix it before review.");
-    else warnings.push("The catalog validation did not finish successfully. Rerun the checks before review.");
+    else warnings.push("No successful catalog validation was supplied to this intake. Check the current PR checks before review.");
   }
   const request=(result.fields["Exception context"]||"").trim();
   if(request&&!/^(?:_?no response_?|none|n\/a)$/i.test(request))exceptions.push("EX005: An exception was requested. A maintainer must review its evidence.");
@@ -54,11 +54,22 @@ module.exports=async function({github,context,core,catalogText}){
     const target={owner:result.url.owner,repo:result.url.repo};
     try{
       const {data}=await github.rest.repos.get(target);
+      if(kind==="suggestion"&&data.full_name){
+        const canonical="github.com/"+data.full_name.toLowerCase();
+        if(canonical!==result.url.key){
+          try{
+            const index=catalog(catalogText??fs.readFileSync("README.md","utf8"),categories);
+            if(!index.errors.length&&index.entries.some(e=>e.key===canonical))errors.push("CAT004: This repository resolves to a project already listed. Request a correction rather than adding a duplicate.");
+            else warnings.push("The repository URL resolves to a different canonical name. Use the current repository homepage.");
+          }catch(e){warnings.push("The canonical repository URL needs manual duplicate review.")}
+        }
+      }
       let status=200,readmeText;
       try{
         const {data:doc}=await github.rest.repos.getReadme(target);
         if(doc?.encoding==="base64"&&typeof doc.content==="string"&&doc.content.length<2000000)readmeText=Buffer.from(doc.content,"base64").toString("utf8");
       }catch(e){if(e.status===404)status=404;else throw e}
+      if(status===200&&readmeText===undefined)warnings.push("README content could not be inspected. A maintainer must check the documentation.");
       const evidence=metadataAdvice(data,status,{readmeText});
       errors.push(...evidence.errors);warnings.push(...evidence.warnings);exceptions.push(...evidence.exceptions);
     }catch(e){

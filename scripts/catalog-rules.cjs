@@ -40,6 +40,7 @@ function catalog(text,categories){
     if(!url){errors.push({code:"CAT003",line:i+1,message:"Use a direct HTTPS repository homepage on GitHub, GitLab, Codeberg or Bitbucket; remove file paths, queries and fragments. For another host, use the suggestion form."});continue}
     if(seen.has(url.key))errors.push({code:"CAT004",line:i+1,message:"This repository is already listed. Update or move its existing entry instead of adding a duplicate."});
     seen.add(url.key);
+    if(!m[1].trim())errors.push({code:"CAT010",line:i+1,message:"Give the project a visible name."});
     if(/[<>]|\[[^\]]*\]\(|!\[|https?:\/\//i.test(m[1]+" "+m[3]))errors.push({code:"CAT009",line:i+1,message:"Use plain project names and descriptions; keep the repository link as the only link in the entry."});
     if(!descriptionOK(m[3]))errors.push({code:"CAT005",line:i+1,message:"Write an objective 15–240 character description beginning with an uppercase letter and ending with a period."});
     entries.push({name:m[1],url:m[2],key:url.key,category:section,line:i+1,raw:line});
@@ -59,7 +60,7 @@ function fields(body){
       if(!fence){fence={char,length};continue}
       if(char===fence.char&&length>=fence.length&&!boundary[2].trim()){fence=null;continue}
     }
-    if(fence)continue;
+    if(fence){if(current&&current!=="Confirmation")result[current]+=(result[current]?"\n":"")+line;continue}
     const h=/^### (.+?)\s*$/.exec(line);
     if(h){current=h[1];if(Object.hasOwn(result,current)){duplicates.add(current);result[current]+="\n"}else result[current]="";continue}
     if(current)result[current]+=(result[current]?"\n":"")+line;
@@ -67,7 +68,7 @@ function fields(body){
   return {values:Object.fromEntries(Object.entries(result).map(([k,v])=>[k,v.trim()])),duplicates};
 }
 
-function filled(s){return !!s&&s.length>=3&&!/^(?:_?no response_?|n\/a|none|tbd|todo|\.{2,}|<[^>]+>)$/i.test(s.trim())}
+function filled(s){return !!s&&s.trim().length>=3&&!/^(?:no response|n\/a|none|tbd|todo|not applicable|coming soon|\. {0,1}\.|\.{2,}|<[^>]+>)$/i.test(s.trim().replace(/^[*_`]+|[*_`]+$/g,"").trim())}
 
 function intake(body,categories,kind){
   const parsed=fields(body),f=parsed.values,errors=[];

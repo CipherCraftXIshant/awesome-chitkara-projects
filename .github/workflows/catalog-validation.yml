@@ -41,10 +41,5 @@ jobs:
         run: node scripts/catalog-state.test.cjs
       - name: Test trusted intake event routing
         run: node scripts/triage-router.test.cjs
-      - name: Repeat full regression suite with varied seeds
-        shell: bash
-        env:
-          CYCLES: ${{ github.event_name == 'pull_request' && '10' || '100' }}
-        run: node scripts/regression-repeat.cjs "$CYCLES"
       - name: Validate catalog and submission metadata
         run: node scripts/validate-catalog.cjs

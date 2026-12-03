@@ -74,3 +74,7 @@ Repository dry runs generate independent catalogs with 0, 1 and 5 entries per ca
 ## Stress checks
 
 Main-branch CI and manual validation run 100 full cycles with different deterministic seeds; PR CI runs ten to keep contribution checks fast. Each cycle checks the existing suites plus ten seeded assertions across varied categories, catalog sizes and line endings. Failures print the exact seed, suite and error. Synthetic fixtures never become directory entries. Duplicate suggestions now receive CAT004 against the trusted main README; failed PR validation receives PR009, duplicate form headings INT008, and markup or secondary links in entries CAT009. The bot's labels are advisory, not permission to merge.
+
+## Contributor discovery audit
+
+Run `node scripts/discovery-audit.cjs` for 1,000 isolated scenario executions (100 challenge definitions crossed with ten persona/category contexts). The separate contributor-discovery workflow preserves scenarios, outcomes, defects and group totals as an Actions artifact. Ordinary catalog CI runs its focused tests once, not repeated loops. Discovery tests exercise the actual validator and intake/router code with mocked APIs. They do not establish real affiliation, originality, browser usability or live branch deletion. See docs/audits/discovery-method.md.
