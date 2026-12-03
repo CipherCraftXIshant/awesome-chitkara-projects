@@ -1,6 +1,6 @@
 # Contributing to Awesome Chitkara Projects
 
-First of all: thank you. Every entry on this list is someone who decided that their work should help the next student. This document explains, in depth, where your project will appear, what the bar is, and how the review works.
+First of all: thank you. Every entry on this list is someone who decided that their work should help the next student. This document explains, in depth, where your project will appear, what the bar is, and how the review works. If a rule here stops you from submitting, that is a bug in the rule, not in you; open an issue and say so.
 
 This project is released with a [Contributor Code of Conduct](code-of-conduct.md). By participating you agree to abide by its terms.
 
@@ -55,7 +55,7 @@ Every submission must pass all of the following:
 - **Original work.** The project is your own (or your team's) work. Exact copies of course handouts, tutorial reuploads, and forks of popular projects without meaningful, demonstrated changes are not accepted.
 - **Documented.** The repository has a README that explains what the project does and how to run it. A project without setup or usage instructions does not qualify.
 - **Alive.** The project has meaningful activity within the last 12 months, or is demonstrably complete and final. Archived, deprecated, and abandoned repositories are not listed (this mirrors the awesome guidelines: only awesome and maintained items).
-- **Any license is fine**, including none for student projects — but the source must be readable in the repository. The list being CC0 does not affect your project's license.
+- **Any license is fine**, including none for student projects, but the source must be readable in the repository. The list being CC0 does not affect your project's license.
 
 What never gets listed: private repos, freshly created empty repos, links to external downloads, closed-source binaries, AI-generated submissions, and projects flagged by the reviewer as not verifiable.
 
@@ -137,4 +137,4 @@ A "request changes" review is normal, not a rejection. Fix the notes, push to th
 
 ## License
 
-This repository (the list and this file) is licensed under [CC0 1.0 Universal](LICENSE) — public domain. Submissions keep the licenses of their own projects.
+This repository (the list and this file) is licensed under [CC0 1.0 Universal](LICENSE), public domain. Submissions keep the licenses of their own projects.

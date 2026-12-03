@@ -1,12 +1,12 @@
 # Awesome Chitkara Projects [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 <p align="center">
-  <a href="https://github.com/smresponsibilities/awesome-chitkara-projects"><img src="media/logo.svg" width="160" alt="Chitkara University project monogram"></a>
+  <a href="https://www.chitkara.edu.in"><img src="media/chitkara-logo.svg" width="140" alt="Chitkara University logo"></a>
 </p>
 
 A curated list of awesome projects built by students, alumni and faculty of Chitkara University. Every entry is a real, public, runnable project. The list is a curation of the best, not a collection of everything.
 
-> Only awesome is awesome. If you would not personally recommend the project to a junior, leave it out. — the awesome manifesto
+> Only awesome is awesome. If you would not personally recommend a project to a peer, leave it out.
 
 ## Contents
 
@@ -110,4 +110,4 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) for th
 
 ## Footnotes
 
-The Awesome badge is provided by awesome.re. Chitkara University runs campuses in Rajpura (Punjab) and Baddi (Himachal Pradesh); projects from both are welcome. This list itself is licensed under CC0 (public domain) — every listed project keeps its own license.
+The badge comes from awesome.re. The opening quote paraphrases the awesome manifesto: only awesome is awesome. Chitkara University runs campuses in Rajpura (Punjab) and Baddi (Himachal Pradesh); projects from both are welcome. This list itself is licensed under CC0 (public domain); every listed project keeps its own license. The Chitkara University logo is the property of Chitkara University, used here to identify the campus community.

@@ -17,7 +17,7 @@ Do not open a public issue for active abuse. Email the maintainers at **shivamma
 2. What you observed and why you believe it is malicious or compromised (screenshots or commit hashes help).
 3. Whether the issue is urgent (active credential theft) or routine (archived repo that should be removed).
 
-Reports are acknowledged within 72 hours. Urgent reports get an immediate removal of the entry, before any investigation concludes — false positives are easier to fix than stolen credentials.
+Reports are acknowledged within 72 hours. Urgent reports get an immediate removal of the entry, before any investigation concludes. False positives are easier to fix than stolen credentials.
 
 ## Responsible disclosure timeline
 
@@ -27,4 +27,4 @@ Reports are acknowledged within 72 hours. Urgent reports get an immediate remova
 
 ## General note
 
-This is a student-run list. If a project looks too good to be true, tell us — that is exactly what this policy is for.
+This is a student-run list. If a project looks too good to be true, tell us. That is exactly what this policy is for.
