@@ -1,6 +1,4 @@
-# Awesome Chitkara Projects
-
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+# Awesome Chitkara Projects [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 A curated list of awesome projects built by students, alumni and faculty of Chitkara University. Every entry is a real, public, runnable project. The list is a curation of the best, not a collection of everything.
 
@@ -8,6 +6,7 @@ A curated list of awesome projects built by students, alumni and faculty of Chit
 
 ## Contents
 
+- [How to add your project](#how-to-add-your-project)
 - [Web Apps](#web-apps)
 - [Mobile Apps](#mobile-apps)
 - [AI & Machine Learning](#ai--machine-learning)
@@ -23,7 +22,7 @@ A curated list of awesome projects built by students, alumni and faculty of Chit
 
 ## How to add your project
 
-1. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It explains the quality bar, the exact entry format, and where your project will appear.
+1. Read CONTRIBUTING.md first. It explains the quality bar, the exact entry format, and where your project will appear.
 2. Fork this repository and add one line for your project in the right category below.
 3. Open a pull request titled `Add <Project Name>`. A maintainer reviews it, may ask for changes, and merges it. That is when your entry appears in the list.
 
@@ -81,4 +80,4 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) for th
 
 ## Footnotes
 
-The Awesome badge is provided by [awesome.re](https://awesome.re). Chitkara University runs campuses in Rajpura (Punjab) and Baddi (Himachal Pradesh); projects from both are welcome. This list itself is licensed under CC0 (public domain) — every listed project keeps its own license.
+The Awesome badge is provided by awesome.re. Chitkara University runs campuses in Rajpura (Punjab) and Baddi (Himachal Pradesh); projects from both are welcome. This list itself is licensed under CC0 (public domain) — every listed project keeps its own license.
