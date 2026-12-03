@@ -1,25 +1,20 @@
 "use strict";
 const assert=require("node:assert/strict");
-const fs=require("node:fs");
+const {makeCatalog,append}=require("./test-fixtures.cjs");
 const {catalog,intake,submission,metadataAdvice,qualityAdvice}=require("./catalog-rules.cjs");
 const categories=require("../.github/categories.json");
 const fixture=require("../tests/fixtures/ten-repository-dry-runs.json");
-const base=fs.readFileSync("README.md","utf8");
-assert.equal(catalog(base,categories).errors.length,0);
+
 function body(r,url,kind){
   // Synthetic test fields, not creator attestations or actual submissions.
   const fields=[["Project repository",url],["Category",r.category],["Chitkara affiliation","Synthetic affiliation field for an isolated format test only."],["Setup or demo evidence","Public documentation at the repository homepage."],["Why it is useful","A concrete example of "+r.description.toLowerCase()],["Original contribution and verification","Dry-run reviewer inspected public README and repository metadata only."],["AI assistance","No AI assistance"],["Confirmation","- [x] I confirm consent, originality and privacy."]];
   if(kind==="suggestion")fields.unshift(["Project name",r.name],["One-line description",r.description]);
   return fields.map(([k,v])=>"### "+k+"\n\n"+v).join("\n\n");
 }
-function addEntry(source,r,line){
-  const heading="## "+r.category+"\n";
-  assert.ok(source.includes(heading),r.category);
-  const start=source.indexOf(heading)+heading.length;
-  const next=source.indexOf("\n## ",start);
-  const end=next<0?source.length:next;
-  return source.slice(0,end).replace(/\s*$/,"")+"\n\n"+line+"\n\n"+source.slice(end).replace(/^\n/,"");
-}
+const addEntry=(source,r,line)=>append(source,r.category,line);
+for(const occupancy of [0,1,5]){
+const base=makeCatalog(categories,occupancy);
+assert.equal(catalog(base,categories).errors.length,0);
 for(const [i,r] of fixture.repositories.entries()){
   const url="https://github.com/"+r.repository;
   const metadata=metadataAdvice(r.metadata,200,{now:fixture.observed,readmeText:"x".repeat(r.readmeLength)});
@@ -58,4 +53,5 @@ for(const [i,r] of fixture.repositories.entries()){
   assert.deepEqual(issue.errors.map(x=>x.code).sort(),expectedIssue.sort(),r.repository+" suggestion");
   console.log("PASS dry run "+(i+1)+"/10 "+r.repository+" | "+r.scenario+" | PR="+(expectedPr.join(",")||"format pass")+" | suggestion="+(expectedIssue.join(",")||"format pass")+" | exceptions="+(r.expectedExceptions.join(",")||"none"));
 }
-console.log("10 distinct repository PR + suggestion dry runs passed; no submissions published.");
+}
+console.log("30 repository scenarios passed across empty, single-entry and five-entry catalogs; no submissions published.");

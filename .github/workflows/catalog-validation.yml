@@ -37,6 +37,10 @@ jobs:
         run: node scripts/real-repositories.test.cjs
       - name: Ten distinct repository submission scenarios
         run: node scripts/ten-repository-dry-runs.test.cjs
+      - name: Test catalog growth and adversarial changes
+        run: node scripts/catalog-state.test.cjs
+      - name: Test trusted intake event routing
+        run: node scripts/triage-router.test.cjs
       - name: Repeat regression dry run ten times
         shell: bash
         run: |
@@ -47,6 +51,8 @@ jobs:
             node scripts/triage.test.cjs
             node scripts/real-repositories.test.cjs
             node scripts/ten-repository-dry-runs.test.cjs
+            node scripts/catalog-state.test.cjs
+            node scripts/triage-router.test.cjs
             echo "::endgroup::"
             echo "PASS repetition $cycle/10"
           done
