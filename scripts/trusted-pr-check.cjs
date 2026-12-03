@@ -18,8 +18,9 @@ function evaluate(base,current,baseCategories,candidateCategories,meta){
       errors.push({code:"TRUST001",message:"Do not alter category definitions while adding a project."});
     }
     errors.push(...submission(base,current,meta,baseCategories).errors);
-  }else if(meta.changedPaths.every(p=>p==="README.md")){
-    errors.push(...catalog(current,baseCategories).errors);
+  }else{
+    errors.push(...catalog(current,candidateCategories).errors);
+    if(JSON.stringify(baseCategories)!==JSON.stringify(candidateCategories)&&!meta.changedPaths.includes(".github/categories.json"))errors.push({code:"TRUST001",message:"Category registry changed without a corresponding registry file change."});
   }
   return errors;
 }
