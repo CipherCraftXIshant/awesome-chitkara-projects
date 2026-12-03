@@ -15,7 +15,10 @@ function body(r,url,kind){
 function addEntry(source,r,line){
   const heading="## "+r.category+"\n";
   assert.ok(source.includes(heading),r.category);
-  return source.replace(heading,heading+"\n"+line+"\n");
+  const start=source.indexOf(heading)+heading.length;
+  const next=source.indexOf("\n## ",start);
+  const end=next<0?source.length:next;
+  return source.slice(0,end).replace(/\s*$/,"")+"\n\n"+line+"\n\n"+source.slice(end).replace(/^\n/,"");
 }
 for(const [i,r] of fixture.repositories.entries()){
   const url="https://github.com/"+r.repository;
