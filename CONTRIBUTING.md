@@ -59,6 +59,33 @@ Every submission must pass all of the following:
 
 What never gets listed: private repos, freshly created empty repos, links to external downloads, closed-source binaries, AI-generated submissions, and projects flagged by the reviewer as not verifiable.
 
+## How the list is verified
+
+Two automated checks run on every change, so the list cannot silently rot:
+
+- **awesome-lint** (on every push and pull request) enforces the format rules in this document: badge, table of contents, entry grammar, duplicate links, missing final newline.
+- **Link check** (nightly and on every change to a Markdown file) probes every URL in `README.md`, `CONTRIBUTING.md`, and `code-of-conduct.md`, and flags dead or moved repositories. A red link-check run opens an issue; the entry is removed if the project does not come back or move within 30 days.
+
+Human verification still happens on top of the bots: a maintainer opens your repository and confirms the code, the README, and the project's identity.
+
+## Maintainer policy
+
+- **Merges.** One maintainer approves a pull request for it to merge. New entries wait a 48-hour quiet window so other maintainers and the community can raise objections. Simple fixes (typos, dead links, removals) merge immediately.
+- **Reviews.** Expect a response within 3 to 7 days. "Request changes" is the polite middle ground, not a rejection.
+- **Disputes.** Anything contested moves to an issue. If the community clearly disagrees with a decision, the maintainers side with the community.
+- **Removals.** Entries whose repositories are archived, deleted, or silent for 12+ months are removed by maintainer pull request. The author is free to resubmit if the project comes back to life.
+
+## Pre-submission checklist
+
+- [ ] Read CONTRIBUTING.md and code-of-conduct.md.
+- [ ] Repository is public and owned by a Chitkara student, alumni, or faculty member.
+- [ ] README exists with setup and usage instructions.
+- [ ] Entry format exact: `- [Project Name](URL) - Sentence.`
+- [ ] Entry placed at the bottom of the correct category.
+- [ ] No duplicate entry exists.
+- [ ] Pull request title is `Add <Project Name>` and the checklist from the template is filled in.
+- [ ] CI is green on the pull request (this runs automatically).
+
 ## How to contribute, step by step
 
 1. **Fork** this repository.

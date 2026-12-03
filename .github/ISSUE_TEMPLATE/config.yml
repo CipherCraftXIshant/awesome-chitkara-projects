@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discuss a project before submitting
+    url: https://github.com/smresponsibilities/awesome-chitkara-projects/discussions
+    about: Use Discussions for "should this be listed?" conversations before opening an issue or pull request.
+  - name: Security concerns
+    url: https://github.com/smresponsibilities/awesome-chitkara-projects/security
+    about: Report compromised or malicious entries privately via SECURITY.md.

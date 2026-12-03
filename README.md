@@ -26,6 +26,16 @@ A curated list of awesome projects built by students, alumni and faculty of Chit
 2. Fork this repository and add one line for your project in the right category below.
 3. Open a pull request titled `Add <Project Name>`. A maintainer reviews it, may ask for changes, and merges it. That is when your entry appears in the list.
 
+### Criteria at a glance
+
+- Built by a Chitkara student, alumni, or faculty member (any campus, any batch).
+- The repository is **public**, contains real code, and has a README with setup and usage instructions.
+- Original work: not a tutorial reupload, not a bare fork, not an AI-generated submission.
+- Maintained: meaningful activity in the last 12 months, or demonstrably complete.
+- One line per project: `- [Project Name](URL) - Objective, one-sentence description.`
+
+Anything failing the criteria is not listed, no matter how impressive the demo looks.
+
 ## Web Apps
 
 <!-- - [Project Name](https://github.com/user/repo) - One-line description of the project. -->

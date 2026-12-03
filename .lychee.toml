@@ -1,0 +1,19 @@
+# Cache busting and link-check behaviour
+
+# Skip false positives we cannot control: the awesome badge endpoint and the
+# CN/Social aggregation domain occasionally rate-limit head requests.
+exclude = [
+  '^https://awesome\\.re',
+  '^https://github\\.com/smresponsibilities/awesome-chitkara-projects/issues',
+]
+
+# Respect the canonical awesome convention: entries link to repositories,
+# which is what matters. Code examples inside fenced blocks are ignored.
+exclude_private = true
+
+# Retry transient failures (rate limiting, cold CDNs).
+retry_wait_time = 3
+max_retries = 2
+
+# Extra time for slow university/logbook hosts.
+timeout = 20
