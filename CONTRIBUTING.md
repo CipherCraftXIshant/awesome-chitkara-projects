@@ -21,34 +21,60 @@ Not ready to open a pull request? Use the [project suggestion form](https://gith
 
 ## Categories
 
-Use an existing section where possible. If the appropriate category is not yet in the README, propose it in the same PR and update the contents links. Empty categories are intentionally kept out of the public index.
+Use an existing section where possible. If the appropriate category is not yet in the README, propose it in the same PR and update the contents links. Empty categories are intentional placeholders during the community launch; do not add fictional examples as entries.
 
 | Category | Examples of suitable work |
 | --- | --- |
-| Web Apps | Full-stack applications, web platforms |
-| Mobile Apps | Android, iOS, cross-platform apps |
-| Desktop Apps & Tools | Native apps, utilities, accessibility tools |
-| Cloud & DevOps | Deployment tools, infrastructure, automation |
-| AI & Machine Learning | Models, applied AI systems, ML tooling |
-| Blockchain & Web3 | Smart contracts and decentralized applications |
-| Data Science & Analytics | Data pipelines, visualizations, reproducible analysis |
-| Cybersecurity | Defensive tools and safe educational resources |
-| IoT & Hardware | Embedded systems, robotics, hardware prototypes |
-| Games | Playable games and game tooling |
-| Dev Tools & Libraries | SDKs, CLIs, reusable libraries |
-| Design Systems & UI | UI kits and component libraries |
-| Open Source & Tooling | Community tools not covered elsewhere |
-| Hackathon Winners | Projects with documented awards, if this is the best fit |
-| Research & Academic | Reproducible research software and academic projects |
+| Web Apps | Full-stack websites, web platforms and progressive web apps |
+| Mobile Apps | Android, iOS and cross-platform applications |
+| Desktop Apps & Tools | Native apps, system utilities and accessibility tools |
+| Backend & APIs | Server-side services, API platforms and distributed systems |
+| Cloud & DevOps | Deployment, infrastructure, containers and automation |
+| AI & Machine Learning | Applied AI, classical machine learning and model training |
+| Generative AI & Agents | LLM applications, RAG, autonomous agents and MCP tools |
+| Computer Vision | Image processing, detection, segmentation and visual recognition |
+| Natural Language Processing | Language understanding, translation and text processing |
+| Data Science & Analytics | Statistical analysis, visualizations and reproducible notebooks |
+| Data Engineering & Databases | Data pipelines, storage engines, ETL and database tools |
+| Cybersecurity & Privacy | Defensive security, cryptography and privacy-preserving tools |
+| Blockchain & Web3 | Smart contracts, decentralized apps and blockchain systems |
+| Networking & Communications | Network tools, protocols and communication systems |
+| Operating Systems & Systems Programming | Operating systems, runtimes, low-level tooling and compilers |
+| Dev Tools & Libraries | SDKs, CLIs, testing tools and reusable libraries |
+| Open Source & Tooling | Community infrastructure and open-source utilities not covered elsewhere |
+| IoT & Hardware | Connected devices, sensors, hardware prototypes and home automation |
+| Embedded Systems & Electronics | Microcontrollers, circuits, firmware and PCB designs |
+| Robotics & Automation | Autonomous robots, control systems and industrial automation |
+| Mechanical & Automotive Engineering | CAD, manufacturing, vehicle systems and engineering simulations |
+| Civil Engineering & Architecture | Structural designs, construction tools and architectural prototypes |
+| Energy & Sustainability | Renewable energy, climate, waste and environmental projects |
+| Agriculture & Food Technology | Agritech, precision farming and food technology |
+| Biotechnology & Life Sciences | Bioinformatics, reproducible biological research and lab tools |
+| Healthcare & Assistive Technology | Health informatics, assistive devices and documented healthcare research |
+| Pharmacy & Pharmaceutical Research | Drug research, pharmaceutical informatics and reproducible simulations |
+| Games | Playable games, engines and game development tools |
+| AR VR & XR | Augmented, virtual and mixed-reality applications |
+| Computer Graphics & Animation | Rendering, 3D models, animation and creative coding |
+| Design Systems & UI | UI kits, design systems and reusable interface components |
+| Media & Creative Technology | Digital art, audio, film, interactive media and creative tools |
+| Education & EdTech | Learning tools, educational simulations and classroom technology |
+| Campus & Community | Campus utilities, student resources and civic technology |
+| Business & Entrepreneurship | Business tools, entrepreneurship prototypes and operational systems |
+| Finance & FinTech | Financial analysis tools, accounting and payment software |
+| E-commerce & Retail | Storefronts, inventory tools and retail systems |
+| Hospitality & Tourism | Hospitality tools, travel systems and service innovation |
+| Social Impact & Accessibility | Inclusive technology and community-focused projects |
+| Hackathon Winners | Projects with publicly documented awards when no technical category fits better |
+| Research & Academic | Reproducible research, academic projects and documented technical experiments |
 
 List each project once, under its primary purpose. If the project won an award, include public evidence in the PR rather than duplicating the entry.
 
 ## Eligibility and quality
 
 - **Affiliation:** At least one creator is a current or former Chitkara student or faculty member. State campus and batch/year if comfortable, with a public source or creator attestation. Do not post ID cards, roll numbers, private emails or other sensitive information.
-- **Public source:** The linked repository must contain the actual project, not just a landing page, an empty scaffold, or a binary.
+- **Public source:** The linked repository must contain the actual project, such as source code, reproducible research, design files or hardware documentation, not just a landing page, an empty scaffold, or a binary.
 - **Original contribution:** Tutorial clones, unchanged forks and unreviewed AI-generated submissions are not eligible. AI-assisted work is welcome if the author understands it, owns their contribution and can demonstrate functionality.
-- **Usable or reproducible:** The README explains the project and how to install, run or reproduce it. A working prototype is fine if its limitations are documented.
+- **Usable or reproducible:** The README explains the project and how to install, run, build or reproduce it. A working prototype is fine if its limitations are documented.
 - **Maintained or complete:** Meaningful activity within the past 12 months, or evidence that the project is complete and still usable. Archived or broken projects are not normally eligible.
 - **License:** An explicit source license is encouraged. A public repository without a license may be listed, but readers must not assume they have permission to reuse its code.
 
@@ -68,7 +94,7 @@ New entries normally receive a 48-hour review window; allow several days for a r
 
 ## Maintainer baseline
 
-Follow the [Awesome manifesto](https://github.com/sindresorhus/awesome/blob/main/awesome.md) and [list guidelines](https://github.com/sindresorhus/awesome/blob/main/pull_request_template.md): keep the scope concise, the contents first, entry descriptions consistent, the unmodified Awesome badge visible, and the index manually curated. Keep empty sections, CI badges and promotional claims out of the README.
+Follow the [Awesome manifesto](https://github.com/sindresorhus/awesome/blob/main/awesome.md) and [list guidelines](https://github.com/sindresorhus/awesome/blob/main/pull_request_template.md): keep the scope concise, the contents first, entry descriptions consistent, the unmodified Awesome badge visible, and the index manually curated. During launch, keep the empty category placeholders requested by the maintainer; reconsider unused sections before upstream submission. Keep CI badges and promotional claims out of the README.
 
 Before considering upstream inclusion, build a genuinely community-curated list with independent human review, check for existing lists, allow at least 30 days from the initial public launch, and satisfy the upstream requirements in full. A passing lint check alone does not establish eligibility or endorsement.
 
