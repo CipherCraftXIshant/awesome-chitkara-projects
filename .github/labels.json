@@ -253,5 +253,15 @@
     "name": "contribution help",
     "color": "d876e3",
     "description": "A contributor requests help with the submission process"
+  },
+  {
+    "name": "exception needed",
+    "color": "fbca04",
+    "description": "Nonstandard evidence or policy exception requires explicit maintainer review"
+  },
+  {
+    "name": "quality review",
+    "color": "f9d0c4",
+    "description": "Review concrete evidence or unsupported claims; not an AI authorship verdict"
   }
 ]

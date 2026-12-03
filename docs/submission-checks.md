@@ -4,7 +4,7 @@
 
 1. Open the project suggestion form (no fork required), or fork the repository and add one line under an existing README category.
 2. A normal PR must change README.md only and use the exact title `Add Project Name`.
-3. Fill the project URL, exact category, Chitkara affiliation, setup/demo evidence and usefulness fields. Tick confirmation.
+3. Fill the project URL, exact category, Chitkara affiliation, setup/demo evidence, usefulness, original contribution/verification and AI assistance fields. Tick confirmation. Add exception context only if needed.
 4. Catalog validation reports a line number and stable error code; intake triage adds relevant labels and keeps a single updated feedback comment.
 5. A maintainer reviews eligibility, safety, original contribution and actual functionality. No bot approval or auto-merge is implied.
 
@@ -23,6 +23,14 @@
 | INT003 | Choose an exact existing category name. |
 | INT004 / INT005 | Supply the project name and correctly formatted description. |
 | INT006 | Confirm consent, originality and privacy. |
+| INT007 | Select a valid, honest AI assistance option. |
+| QUALITY001 | Replace template filler with actual facts. |
+| QUALITY002 | Replace promotional or absolute claims with evidence. |
+| QUALITY003 | Describe specific work or verification. |
+| QUALITY004 | Ask the creator to confirm provenance. |
+| EX001 / EX002 | Explain archived or inactive project's continued usefulness. |
+| EX003 / EX004 | Add useful README documentation or equivalent public evidence. |
+| EX005 / EX006 | Provide exception evidence or obtain manual metadata review. |
 | PR001 | Submit exactly one new project. |
 | PR002 | Do not edit or remove existing entries in a submission PR. |
 | PR003 | Change README.md only for a normal addition. |
@@ -40,6 +48,17 @@
 - `stale`: inactivity reminders with exemptions for active review.
 - `delete-merged-branch`: guarded same-repository branch cleanup.
 
-Run the intake-triage workflow manually to sync the managed labels. It never deletes unrelated repository labels. The statuses are advisory, not an eligibility decision. A GitHub API error is not proof that a project is malicious.
+Run the intake-triage workflow manually to sync the managed labels. It never deletes unrelated repository labels. The statuses and quality signals are advisory, not eligibility or AI-authorship decisions. The exception label cannot bypass CI. Record the maintainer's decision and evidence before merging. A GitHub API error is not proof that a project is malicious.
 
 To add a category, update README Contents and headings, .github/categories.json, .github/labels.json, the suggestion form and the guide in one maintenance PR. Run the offline tests before merging. Test fixtures use fictional sample names only within the test script, never as public catalog entries.
+
+## Real repository dry run
+
+Public metadata and README lengths fetched on 2026-12-04 IST. These repositories are test inputs only, not submissions or recommendations. No source code was executed. Run `node scripts/real-repositories.test.cjs` to replay the checks.
+
+| Repository | Expected result |
+| --- | --- |
+| [smresponsibilities/diypets](https://github.com/smresponsibilities/diypets) | No metadata exception; human review still required. |
+| [atom/atom](https://github.com/atom/atom) | EX001 |
+| [octocat/Hello-World](https://github.com/octocat/Hello-World) | EX002, EX004 |
+| [microsoft/vscode](https://github.com/microsoft/vscode) | No metadata exception; human review still required. |

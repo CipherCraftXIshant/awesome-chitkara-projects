@@ -75,16 +75,26 @@ List each project once, under its primary purpose. If the project won an award, 
 - **Public source:** The linked repository must contain the actual project, such as source code, reproducible research, design files or hardware documentation, not just a landing page, an empty scaffold, or a binary.
 - **Original contribution:** Tutorial clones, unchanged forks and unreviewed AI-generated submissions are not eligible. AI-assisted work is welcome if the author understands it, owns their contribution and can demonstrate functionality.
 - **Usable or reproducible:** The README explains the project and how to install, run, build or reproduce it. A working prototype is fine if its limitations are documented.
-- **Maintained or complete:** Meaningful activity within the past 12 months, or evidence that the project is complete and still usable. Archived or broken projects are not normally eligible.
+- **Maintained or complete:** Meaningful activity within the past 12 months, or evidence that the project is complete and still usable. Archived or unusually documented projects need an explicit exception review; inaccessible or empty projects must be fixed.
 - **License:** An explicit source license is encouraged. A public repository without a license may be listed, but readers must not assume they have permission to reuse its code.
 
 Entries must have a direct repository homepage on GitHub, GitLab, Codeberg or Bitbucket (HTTPS, no file path, query or fragment), a concise objective description of 15–240 characters beginning with a capital letter and ending with a period, and no marketing claims. If hosted elsewhere, use the contribution help form for manual review. Do not use referral links, star counts or unsupported benchmark claims.
 
 ## Before you submit
 
-Copy the exact category heading into the PR template. Fill every field, including creator affiliation and setup evidence, and tick the confirmation checkbox. Use `Add Project Name` as the exact title, matching the README entry. If you only have a suggestion, the issue form requires the same evidence and an objective one-line description but needs no fork or code edit.
+Copy the exact category heading into the PR template. Fill the required fields, including creator affiliation, setup evidence, original contribution and verification, and honest AI assistance disclosure. Tick the confirmation checkbox. Use `Add Project Name` as the exact title, matching the README entry. If you only have a suggestion, the issue form requires the same evidence and an objective one-line description but needs no fork or code edit.
 
 Run `node scripts/catalog.test.cjs` and `node scripts/validate-catalog.cjs` locally (Node.js 22; no dependencies needed). If CI fails, open the catalog-validation run and read its numbered error and suggested fix. See [the submission troubleshooting guide](docs/submission-checks.md) or [request help](https://github.com/smresponsibilities/awesome-chitkara-projects/issues/new?template=contribution-help.yml).
+
+## Keep it genuine
+
+Tell us what the project does, what you built or checked, and how someone can try it. A short, plain description is more useful than a polished pitch. Do not submit a template clone, fabricated benchmark, invented affiliation, copied work, a README that describes nonexistent features, or unreviewed AI-generated code. AI-assisted work is welcome when the creator understands it, checks it, discloses assistance honestly and provides reproducible evidence.
+
+We do not use AI detectors or infer authorship from grammar, vocabulary, language proficiency or writing style. Automated quality flags identify specific filler, unsupported claims or vague evidence for human review, not AI authorship. Replace unsupported claims with facts, not detector-evasion rewrites. Reviewers may ask for a source diff, test, build instructions or explanation of a design decision.
+
+## Exceptions
+
+For an archived or inactive project that still works, or documentation in a wiki, report or release, explain the case in Exception context. The `exception needed` label is a review request, not permission to merge. A maintainer must record the reason, public evidence and scope before merging. Non-GitHub repositories also need manual metadata review. Exceptions cannot waive public accessibility, consent, genuine affiliation, originality, safety, duplicate or entry-format checks. Private, disabled or empty repositories must be fixed first. Never change validation scripts or apply a label to bypass a check.
 
 ## Review and maintenance
 

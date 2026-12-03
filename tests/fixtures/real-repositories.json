@@ -1,0 +1,77 @@
+{
+  "observed": "2026-12-04",
+  "note": "Public metadata snapshots; no affiliation or runtime approval; not catalog entries.",
+  "repositories": [
+    {
+      "repository": "smresponsibilities/diypets",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 43563,
+        "license": {
+          "spdx_id": "MIT"
+        },
+        "pushed_at": "2026-12-02T13:53:17Z"
+      },
+      "readmeLength": 4749,
+      "readmeSha": "42d8329df15d0b158c7c9e60779730369543289b",
+      "expected": []
+    },
+    {
+      "repository": "atom/atom",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": true,
+        "size": 330585,
+        "license": {
+          "spdx_id": "MIT"
+        },
+        "pushed_at": "2023-01-03T10:49:48Z"
+      },
+      "readmeLength": 4453,
+      "readmeSha": "2d8dcc3422fda192f1f8fc5a28d1f6fc724dc727",
+      "expected": [
+        "EX001"
+      ]
+    },
+    {
+      "repository": "octocat/Hello-World",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 1,
+        "license": null,
+        "pushed_at": "2024-08-20T23:54:42Z"
+      },
+      "readmeLength": 12,
+      "readmeSha": "980a0d5f19a64b4b30a87d4206aade58726b60e3",
+      "expected": [
+        "EX002",
+        "EX004"
+      ]
+    },
+    {
+      "repository": "microsoft/vscode",
+      "metadata": {
+        "private": false,
+        "disabled": false,
+        "fork": false,
+        "archived": false,
+        "size": 1774240,
+        "license": {
+          "spdx_id": "MIT"
+        },
+        "pushed_at": "2026-12-03T18:35:13Z"
+      },
+      "readmeLength": 6725,
+      "readmeSha": "b7770cecdd10433d6e7f072a3e2adf2f41bbedc2",
+      "expected": []
+    }
+  ]
+}

@@ -33,5 +33,7 @@ jobs:
         run: node scripts/catalog.test.cjs
       - name: Exercise label and feedback bot with mock GitHub API
         run: node scripts/triage.test.cjs
+      - name: Replay four real repository metadata snapshots
+        run: node scripts/real-repositories.test.cjs
       - name: Validate catalog and submission metadata
         run: node scripts/validate-catalog.cjs

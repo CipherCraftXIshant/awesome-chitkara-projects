@@ -7,7 +7,7 @@ const body=[
 "### Project name","Example Project","### Project repository","https://github.com/example/project",
 "### Category",category,"### Chitkara affiliation","Student; creator attestation.",
 "### Setup or demo evidence","README setup section.","### Why it is useful","Demonstrates web architecture.",
-"### One-line description","A documented example web application.","### Confirmation","- [x] I confirm consent, originality and privacy."
+"### One-line description","A documented example web application.","### Original contribution and verification","Checked the room creation test and verified the join flow.","### AI assistance","No AI assistance","### Confirmation","- [x] I confirm consent, originality and privacy."
 ].join("\n\n");
 function fixture(){
   const labels=new Map([["help wanted",{name:"help wanted"}]]),applied=new Set(["help wanted"]),comments=[];
@@ -76,19 +76,34 @@ function fixture(){
   f.setFailure(null);f.setReadmeFailure(404);
   await f.invoke("pull_request_target",body,"Add Example Project");
   assert.ok(f.applied.has("submission"));
-  assert.ok(f.applied.has("status: needs details"));
+  assert.ok(f.applied.has("status: manual review"));
+  assert.ok(f.applied.has("exception needed"));
   assert.match(f.comments[0].body,/No README was found/);
   console.log("PASS PR missing README receives actionable metadata feedback");
   f.setReadmeFailure(null);
   f.setMetadata({archived:true,size:20,license:null,fork:true});
   await f.invoke("issues",body.replace("Student; creator attestation.","@untrusted-user <script>test</script>"),"Suggest project: Example Project");
-  assert.match(f.comments[0].body,/archived or disabled/);
+  assert.match(f.comments[0].body,/repository is archived/);
   assert.match(f.comments[0].body,/fork/);
   assert.doesNotMatch(f.comments[0].body,/@untrusted-user|<script>/);
   console.log("PASS untrusted input not echoed; archive and fork evidence flagged");
+  f.setMetadata({size:20,license:{spdx_id:"MIT"}});
+  await f.invoke("issues",body,"Suggest project: Example Project");
+  assert.ok(!f.applied.has("exception needed"));
+  assert.ok(f.applied.has("status: intake complete"));
+  console.log("PASS exception label reconciled");
+  await f.invoke("issues",body.replace("Demonstrates web architecture.","A revolutionary product."),"Suggest project: Example Project");
+  assert.ok(f.applied.has("quality review"));
+  assert.ok(f.applied.has("status: manual review"));
+  assert.match(f.comments[0].body,/QUALITY002/);
+  console.log("PASS hype triggers advisory quality review");
+  await f.invoke("issues",body+"\n\n### Exception context\n\nAlternative documentation in the wiki.","Suggest project: Example Project");
+  assert.ok(f.applied.has("exception needed"));
+  assert.ok(!f.applied.has("quality review"));
+  console.log("PASS explicit exception request");
   const g=fixture();
   await g.invoke("issues","","Fix entry: Example Project");
   assert.ok(g.applied.has("maintenance"));assert.equal(g.comments.length,0);
   console.log("PASS maintenance routing does not require project intake");
-  console.log("11 intake integration tests passed");
+  console.log("14 intake integration tests passed");
 })().catch(e=>{console.error(e);process.exitCode=1});

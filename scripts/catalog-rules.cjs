@@ -64,9 +64,12 @@ function intake(body,categories,kind){
     ["Category","Choose one of the existing category names exactly."],
     ["Chitkara affiliation","State student, alumni or faculty affiliation and a public source or creator attestation; no IDs."],
     ["Setup or demo evidence","Point to setup instructions, a release, demo or reproducible build."],
-    ["Why it is useful","Explain what another student can learn or use."]]){
+    ["Why it is useful","Explain what another student can learn or use."],
+    ["Original contribution and verification","Name a feature you built or evidence you checked, and how you verified it."],
+    ["AI assistance","Choose an honest disclosure; AI assistance is allowed if reviewed and tested."]]){
     if(!filled(f[name]))error("INT001","Complete the "+name+" field. "+tip);
   }
+  if(filled(f["AI assistance"])&&!["No AI assistance","AI assisted; reviewed and tested","Unknown (third-party recommendation)"].includes(f["AI assistance"]))error("INT007","Select one of the three AI assistance options in the submission template.");
   const url=repositoryURL(f["Project repository"]||"");
   if(filled(f["Project repository"])&&!url)error("INT002","Provide only a direct supported HTTPS repository URL (no README, blob, query or fragment). Ask via the help form for other hosts.");
   if(filled(f.Category)&&!categories.includes(f.Category))error("INT003","Choose a category exactly as written in Contents; use the category request form for new categories.");
@@ -104,15 +107,31 @@ function submission(base,current,meta,categories){
   return {errors,added,entries:result.entries};
 }
 
-function metadataAdvice(data,readmeStatus){
-  const errors=[],warnings=[];
-  if(data.private||data.visibility==="private")errors.push("The repository is private. Make the source public or use a public repository.");
-  if(data.archived||data.disabled)errors.push("The repository is archived or disabled. Submit a maintained or demonstrably complete accessible repository.");
-  if(data.size===0)errors.push("The repository appears empty. Push the actual project source or design files first.");
-  if(readmeStatus===404)errors.push("No README was found. Add a README with purpose, setup and usage or reproduction steps.");
-  if(data.fork)warnings.push("This is a fork. Explain the original contribution and provide a meaningful diff.");
-  if(!data.license)warnings.push("No recognized license was found. An explicit license is encouraged; public source does not automatically permit reuse.");
-  return {errors,warnings};
+// These are evidence checks, not AI authorship detectors.
+function qualityAdvice(f){
+  const warnings=[];
+  const combined=[f["Why it is useful"],f["Original contribution and verification"],f["Setup or demo evidence"],f["One-line description"]].filter(Boolean).join("\n");
+  if(/\b(?:lorem ipsum|as an ai language model|insert (?:project|description|link) here)\b/i.test(combined))warnings.push("QUALITY001: Remove template filler; describe the actual work.");
+  if(/\b(?:revolutionary|game[- ]changing|world[- ]class|industry[- ]leading|100% (?:secure|accurate)|production[- ]ready)\b/i.test(combined))warnings.push("QUALITY002: Replace promotional or absolute claims with specific functionality or evidence.");
+  const evidence=(f["Original contribution and verification"]||"").trim();
+  if(evidence&&(evidence.length<20||/^(?:i (?:made|built|tested) (?:it|everything|this project)|works (?:great|perfectly)|all tested|fully functional|original project|verified)$/i.test(evidence.replace(/[.!]$/,""))))warnings.push("QUALITY003: Name a specific feature, source file, test or reproduction step you checked.");
+  if(f["AI assistance"]==="Unknown (third-party recommendation)")warnings.push("QUALITY004: Obtain creator confirmation of the work and its provenance.");
+  return warnings;
 }
 
-module.exports = {repositoryURL, catalog, intake, submission, metadataAdvice};
+function metadataAdvice(data,readmeStatus,options={}){
+  const errors=[],warnings=[],exceptions=[];
+  const now=options.now?new Date(options.now):new Date();
+  if(data.private||data.visibility==="private")errors.push("The repository is private. Make the source public or use a public repository.");
+  if(data.disabled)errors.push("The repository is disabled. Submit an accessible repository.");
+  if(data.size===0)errors.push("The repository appears empty. Push the actual project source or design files first.");
+  if(data.archived)exceptions.push("EX001: The repository is archived. Explain why it remains useful, reproducible and safe.");
+  if(!data.archived&&data.pushed_at&&Number.isFinite(Date.parse(data.pushed_at))&&now-Date.parse(data.pushed_at)>365*86400000)exceptions.push("EX002: No push in the past 365 days. Show the project still works, or update it.");
+  if(readmeStatus===404)exceptions.push("EX003: No README was found. Add a README or link equivalent public setup and reproduction documentation.");
+  if(readmeStatus===200&&typeof options.readmeText==="string"&&options.readmeText.trim().length<80)exceptions.push("EX004: The README is very short. Explain purpose, setup and usage, or link equivalent public documentation.");
+  if(data.fork)warnings.push("This is a fork. Explain the original contribution and provide a meaningful diff.");
+  if(!data.license)warnings.push("No recognized license was found. An explicit license is encouraged; public source does not automatically permit reuse.");
+  return {errors,warnings,exceptions};
+}
+
+module.exports = {repositoryURL, catalog, intake, submission, metadataAdvice, qualityAdvice};

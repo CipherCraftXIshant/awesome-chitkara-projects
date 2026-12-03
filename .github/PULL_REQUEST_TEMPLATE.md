@@ -20,6 +20,18 @@
 
 <!-- Explain what another student can learn from or use. -->
 
+### Original contribution and verification
+
+<!-- Name a feature, source/design file, test or public evidence you checked. What did you build or verify, and how? -->
+
+### AI assistance
+
+<!-- Enter exactly one: No AI assistance | AI assisted; reviewed and tested | Unknown (third-party recommendation) -->
+
+### Exception context
+
+<!-- Optional: explain an unusual case and link evidence. A request is not approval. -->
+
 ### Confirmation
 
 - [ ] I confirm consent, originality and privacy.

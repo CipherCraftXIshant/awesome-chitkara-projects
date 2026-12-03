@@ -98,6 +98,31 @@ body:
       description: "15–240 characters. Begin with uppercase and end with a period."
     validations:
       required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: "Original contribution and verification"
+      description: "Name a feature, source file, test or public evidence you checked. Say what you built or verified and how."
+    validations:
+      required: true
+  - type: dropdown
+    id: ai
+    attributes:
+      label: "AI assistance"
+      description: "AI-assisted work is welcome when reviewed, understood and tested. Be candid."
+      options:
+        - "No AI assistance"
+        - "AI assisted; reviewed and tested"
+        - "Unknown (third-party recommendation)"
+    validations:
+      required: true
+  - type: textarea
+    id: exception
+    attributes:
+      label: "Exception context"
+      description: "Optional: explain an archived, old or unusually documented project and provide evidence."
+    validations:
+      required: false
   - type: checkboxes
     id: confirmation
     attributes:

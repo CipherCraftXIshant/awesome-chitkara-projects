@@ -1,5 +1,5 @@
 "use strict";
-const {intake,metadataAdvice}=require("./catalog-rules.cjs");
+const {intake,metadataAdvice,qualityAdvice}=require("./catalog-rules.cjs");
 const categories=require("../.github/categories.json");
 const labelConfig=require("../.github/labels.json");
 module.exports=async function({github,context,core}){
@@ -33,35 +33,42 @@ module.exports=async function({github,context,core}){
     if(labels.length){await ensure(labels);await github.rest.issues.addLabels({...scope,issue_number:item.number,labels})}
     return;
   }
-  const result=intake(item.body,categories,kind),errors=result.errors.map(x=>x.code+": "+x.message),warnings=[];
+  const result=intake(item.body,categories,kind),errors=result.errors.map(x=>x.code+": "+x.message),warnings=qualityAdvice(result.fields),exceptions=[];
+  const request=(result.fields["Exception context"]||"").trim();
+  if(request&&!/^(?:_?no response_?|none|n\/a)$/i.test(request))exceptions.push("EX005: An exception was requested. A maintainer must review its evidence.");
   if(result.url&&result.url.host==="github.com"){
     const target={owner:result.url.owner,repo:result.url.repo};
     try{
       const {data}=await github.rest.repos.get(target);
-      let status=200;
-      try{await github.rest.repos.getReadme(target)}catch(e){if(e.status===404)status=404;else throw e}
-      const evidence=metadataAdvice(data,status);
-      errors.push(...evidence.errors);warnings.push(...evidence.warnings);
+      let status=200,readmeText;
+      try{
+        const {data:doc}=await github.rest.repos.getReadme(target);
+        if(doc?.encoding==="base64"&&typeof doc.content==="string"&&doc.content.length<2000000)readmeText=Buffer.from(doc.content,"base64").toString("utf8");
+      }catch(e){if(e.status===404)status=404;else throw e}
+      const evidence=metadataAdvice(data,status,{readmeText});
+      errors.push(...evidence.errors);warnings.push(...evidence.warnings);exceptions.push(...evidence.exceptions);
     }catch(e){
       if(e.status===404)errors.push("The repository is not publicly accessible. Check the URL and visibility.");
       else warnings.push("Repository metadata could not be verified automatically. A maintainer must review it.");
     }
-  }else if(result.url){warnings.push("Non-GitHub repository evidence requires human review.")}
-  const status=errors.length?"status: needs details":warnings.length?"status: manual review":"status: intake complete";
+  }else if(result.url){exceptions.push("EX006: Non-GitHub repository evidence requires human review because the GitHub API cannot verify this host.")}
+  const status=errors.length?"status: needs details":(warnings.length||exceptions.length)?"status: manual review":"status: intake complete";
   const labels=[kind==="pr"?"submission":"suggestion",status];
   if(result.category)labels.push("category: "+result.category);
+  if(exceptions.length)labels.push("exception needed");
+  if(warnings.some(x=>x.startsWith("QUALITY")))labels.push("quality review");
   await ensure(labels);
   const scopeItem={...scope,issue_number:item.number};
   // Reconcile only labels owned by this intake automation; preserve unrelated labels.
   const existing=await github.paginate(github.rest.issues.listLabelsOnIssue,{...scopeItem,per_page:100});
   for(const l of existing){
-    if((l.name.startsWith("status: ")||l.name.startsWith("category: "))&&desired.has(l.name)&&!labels.includes(l.name)){
+    if((l.name.startsWith("status: ")||l.name.startsWith("category: ")||l.name==="exception needed"||l.name==="quality review")&&desired.has(l.name)&&!labels.includes(l.name)){
       try{await github.rest.issues.removeLabel({...scopeItem,name:l.name})}catch(e){if(e.status!==404)throw e}
     }
   }
   await github.rest.issues.addLabels({...scopeItem,labels});
   const marker="<!-- awesome-intake:v1 -->";
-  const message=[marker,"### Submission intake",errors.length?"Please fix the following before review:":"The automated intake fields are complete. Human review is still required.",...errors.map(x=>"- "+x),...warnings.map(x=>"- Review note: "+x),"","[Contribution guide](https://github.com/"+owner+"/"+repo+"/blob/main/CONTRIBUTING.md) · [Submission help](https://github.com/"+owner+"/"+repo+"/issues/new?template=contribution-help.yml)","Automated checks do not verify affiliation, originality, safety or runtime correctness. Edit this submission to refresh the report."].join("\n");
+  const message=[marker,"### Submission intake",errors.length?"Thanks for sharing! A few things need fixing before we can review your project.":exceptions.length?"Thanks for sharing! This one needs an exception review.":"Thanks for sharing! The intake fields are complete. Human review is still required.",...errors.map(x=>"- "+x),...exceptions.map(x=>"- Exception: "+x),...warnings.map(x=>"- Review note: "+x),"","[Contribution guide](https://github.com/"+owner+"/"+repo+"/blob/main/CONTRIBUTING.md) · [Submission help](https://github.com/"+owner+"/"+repo+"/issues/new?template=contribution-help.yml)","These checks cannot establish affiliation, originality, safety, AI authorship or whether the project actually runs. An exception label is not approval. Edit this submission to refresh the report."].join("\n");
   const comments=await github.paginate(github.rest.issues.listComments,{...scopeItem,per_page:100});
   const previous=comments.find(x=>x.user?.login==="github-actions[bot]"&&x.body?.startsWith(marker));
   if(!previous)await github.rest.issues.createComment({...scopeItem,body:message});
