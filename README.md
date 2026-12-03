@@ -1,4 +1,4 @@
-# Awesome Chitkara Projects <a href="https://www.chitkara.edu.in/"><img src="media/chitkara-logo-header.svg" width="108" alt="Chitkara University" align="absmiddle"></a> [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+# Awesome Chitkara Projects <a href="https://www.chitkara.edu.in/"><img src="media/chitkara-logo-transparent.svg" width="108" alt="Chitkara University" align="absmiddle"></a> [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 A curated list of public software and technical projects built by Chitkara University students, alumni, and faculty.
 
