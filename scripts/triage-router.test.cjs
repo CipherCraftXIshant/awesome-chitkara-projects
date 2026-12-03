@@ -9,7 +9,7 @@ async function check(name,{eventName="workflow_run",payload={workflow_run:run},c
  await route({github,context:{repo,eventName,payload},core:{info(){}}},async arg=>calls.push(arg.context));
  assert.equal(calls.length,expected,name);
  if(fallback)assert.equal(listed,1,name);
- if(expected&&eventName==="workflow_run")assert.equal(calls[0].payload.pull_request.number,12);
+ if(expected&&eventName==="workflow_run"){assert.equal(calls[0].payload.pull_request.number,12);assert.equal(calls[0].payload.validation_conclusion,payload.workflow_run.conclusion);}
  console.log("PASS "+name);
 }
 (async()=>{

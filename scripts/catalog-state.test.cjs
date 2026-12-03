@@ -38,4 +38,10 @@ check("encoded traversal rejected",()=>!repositoryURL("https://github.com/a/%2e%
 check("private IP URL rejected",()=>!repositoryURL("https://127.0.0.1/a/b"));
 check("unrelated file change rejected",()=>codes(submission(base,added,{...m,changedPaths:["README.md","scripts/catalog-rules.cjs"]},categories)).includes("PR003"));
 check("maintenance with populated catalog accepted",()=>submission(base,base,{title:"Fix docs",body:"",changedPaths:["CONTRIBUTING.md"]},categories).errors.length===0);
+check("inline HTML in name rejected",()=>codes(catalog(append(base,category,entry("<img src=x> New project",url)),categories)).includes("CAT009"));
+check("secondary link in description rejected",()=>codes(catalog(append(base,category,entry("New project",url,"See [other](https://example.org) for details.")),categories)).includes("CAT009"));
+check("description with angle-bracket HTML rejected",()=>codes(catalog(append(base,category,entry("New project",url,"A sample <img src=x> project.")),categories)).includes("CAT009"));
+check("duplicate confirmation section rejected",()=>codes(intake(body(category)+"\n\n### Confirmation\n\n- [ ] I confirm consent, originality and privacy.",categories,"pr")).includes("INT008"));
+check("fake confirmation inside code block rejected",()=>codes(intake(body(category).replace("- [x] I confirm consent, originality and privacy.","~~~\n- [x] I confirm consent, originality and privacy.\n~~~"),categories,"pr")).includes("INT006"));
+check("nonstandard confirmation not accepted",()=>codes(intake(body(category).replace("I confirm consent, originality and privacy.","I confirm nothing."),categories,"pr")).includes("INT006"));
 console.log(count+" catalog-state tests passed");

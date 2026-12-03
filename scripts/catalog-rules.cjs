@@ -40,6 +40,7 @@ function catalog(text,categories){
     if(!url){errors.push({code:"CAT003",line:i+1,message:"Use a direct HTTPS repository homepage on GitHub, GitLab, Codeberg or Bitbucket; remove file paths, queries and fragments. For another host, use the suggestion form."});continue}
     if(seen.has(url.key))errors.push({code:"CAT004",line:i+1,message:"This repository is already listed. Update or move its existing entry instead of adding a duplicate."});
     seen.add(url.key);
+    if(/[<>]|\[[^\]]*\]\(|!\[|https?:\/\//i.test(m[1]+" "+m[3]))errors.push({code:"CAT009",line:i+1,message:"Use plain project names and descriptions; keep the repository link as the only link in the entry."});
     if(!descriptionOK(m[3]))errors.push({code:"CAT005",line:i+1,message:"Write an objective 15–240 character description beginning with an uppercase letter and ending with a period."});
     entries.push({name:m[1],url:m[2],key:url.key,category:section,line:i+1,raw:line});
   }
@@ -49,20 +50,27 @@ function catalog(text,categories){
 }
 
 function fields(body){
-  const result=Object.create(null);
-  let current="";
+  const result=Object.create(null),duplicates=new Set();
+  let current="",fence=null;
   for(const line of (body||"").replace(/<!--[\s\S]*?-->/g,"").split(/\r?\n/)){
+    const boundary=/^\s{0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if(boundary){
+      const char=boundary[1][0],length=boundary[1].length;
+      if(!fence){fence={char,length};continue}
+      if(char===fence.char&&length>=fence.length&&!boundary[2].trim()){fence=null;continue}
+    }
+    if(fence)continue;
     const h=/^### (.+?)\s*$/.exec(line);
-    if(h){current=h[1];if(Object.hasOwn(result,current))result[current]+="\n";else result[current]="";continue}
+    if(h){current=h[1];if(Object.hasOwn(result,current)){duplicates.add(current);result[current]+="\n"}else result[current]="";continue}
     if(current)result[current]+=(result[current]?"\n":"")+line;
   }
-  return Object.fromEntries(Object.entries(result).map(([k,v])=>[k,v.trim()]));
+  return {values:Object.fromEntries(Object.entries(result).map(([k,v])=>[k,v.trim()])),duplicates};
 }
 
 function filled(s){return !!s&&s.length>=3&&!/^(?:_?no response_?|n\/a|none|tbd|todo|\.{2,}|<[^>]+>)$/i.test(s.trim())}
 
 function intake(body,categories,kind){
-  const f=fields(body),errors=[];
+  const parsed=fields(body),f=parsed.values,errors=[];
   const error=(code,message)=>errors.push({code,line:1,message});
   for(const [name,tip] of [
     ["Project repository","Paste the direct public repository homepage."],
@@ -82,7 +90,8 @@ function intake(body,categories,kind){
     if(!filled(f["Project name"]))error("INT004","Enter the project name.");
     if(!descriptionOK(f["One-line description"]||""))error("INT005","Provide an objective description of 15–240 characters, starting uppercase and ending with a period.");
   }
-  if(!/^\s*-\s*\[[xX]\]\s+I confirm\b/m.test(f.Confirmation||""))error("INT006","Tick the confirmation checkbox to confirm consent, originality and privacy.");
+  for(const name of ["Project repository","Category","Chitkara affiliation","Setup or demo evidence","Why it is useful","Original contribution and verification","AI assistance","Project name","One-line description","Exception context","Confirmation"])if(parsed.duplicates.has(name))error("INT008","Keep exactly one "+name+" section; combine your answers into it.");
+  if(!/^\s*-\s*\[[xX]\]\s+I confirm consent, originality and privacy\.\s*$/m.test(f.Confirmation||""))error("INT006","Tick the confirmation checkbox to confirm consent, originality and privacy.");
   return {errors,url,category:categories.includes(f.Category)?f.Category:null,fields:f};
 }
 
@@ -135,7 +144,7 @@ function metadataAdvice(data,readmeStatus,options={}){
   if(readmeStatus===404)exceptions.push("EX003: No README was found. Add a README or link equivalent public setup and reproduction documentation.");
   if(readmeStatus===200&&typeof options.readmeText==="string"&&options.readmeText.trim().length<80)exceptions.push("EX004: The README is very short. Explain purpose, setup and usage, or link equivalent public documentation.");
   if(data.fork)warnings.push("This is a fork. Explain the original contribution and provide a meaningful diff.");
-  if(!data.license)warnings.push("No recognized license was found. An explicit license is encouraged; public source does not automatically permit reuse.");
+  if(!data.license||data.license.spdx_id==="NOASSERTION")warnings.push("No recognized license was found. An explicit license is encouraged; public source does not automatically permit reuse.");
   return {errors,warnings,exceptions};
 }
 
