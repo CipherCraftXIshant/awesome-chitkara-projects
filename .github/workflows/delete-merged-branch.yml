@@ -1,0 +1,67 @@
+name: Delete merged PR branch
+
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  cleanup:
+    if: github.event.pull_request.merged == true && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # No checkout or execution of pull-request code.
+      - name: Delete merged branch safely
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          default_branch="$(gh api "repos/$GITHUB_REPOSITORY" --jq .default_branch)"
+          if [[ "$HEAD_BRANCH" == main || "$HEAD_BRANCH" == "$default_branch" ]]; then
+            echo "Keeping the main/default branch."
+            exit 0
+          fi
+
+          git check-ref-format "refs/heads/$HEAD_BRANCH"
+          owner="${GITHUB_REPOSITORY%%/*}"
+          open_prs="$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f "head=$owner:$HEAD_BRANCH" --jq '.[].number')"
+          if [[ -n "$open_prs" ]]; then
+            echo "Keeping branch because another pull request is open."
+            exit 0
+          fi
+
+          gh auth setup-git
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          git -C "$tmp" init --quiet
+          git -C "$tmp" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          ref="refs/heads/$HEAD_BRANCH"
+          current="$(git -C "$tmp" ls-remote --heads origin "$ref" | awk -v ref="$ref" '$2 == ref {print $1}')"
+
+          if [[ -z "$current" ]]; then
+            echo "Branch already deleted."
+            exit 0
+          fi
+          if [[ "$current" != "$HEAD_SHA" ]]; then
+            echo "Keeping branch because its tip changed after the merge."
+            exit 0
+          fi
+
+          encoded="$(jq -rn --arg branch "$HEAD_BRANCH" '$branch | @uri')"
+          protected="$(gh api "repos/$GITHUB_REPOSITORY/branches/$encoded" --jq .protected)"
+          if [[ "$protected" == true ]]; then
+            echo "Keeping protected branch."
+            exit 0
+          fi
+
+          # Atomically reject deletion if the branch tip has moved.
+          git -C "$tmp" push --force-with-lease="$ref:$HEAD_SHA" origin ":$ref"
