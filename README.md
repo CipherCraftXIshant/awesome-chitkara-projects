@@ -184,7 +184,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Campus & Community
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [PractiGen](https://github.com/tanish19078/generateassignment) - Flask web app generating Word lab manuals, offline Packet Tracer network guides and DBMS ER-diagram reports.
 
 ## Business & Entrepreneurship
 
