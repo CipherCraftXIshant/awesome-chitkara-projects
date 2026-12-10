@@ -64,6 +64,12 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Backend & APIs
 
+- [E-Cart](https://github.com/CipherCraftXIshant/E-Cart) - A production-ready, fully responsive full-stack e-commerce application built using the MERN stack (MongoDB, Express, React, Node.js).
+- 
+Features include multi-page navigation, cart management, wishlist storage, order history tracking, advanced authentication (HttpOnly Cookie JWT + Google OAuth), real-time Socket.io features, and seamless Cloudinary integration for image uploads.
+
+live link (https://e-cart-6vip9oqlc-ishant-sharmas-projects-6e9eb0c4.vercel.app)
+
 <!-- Awaiting community submissions. Add an eligible project here. -->
 
 ## Cloud & DevOps
