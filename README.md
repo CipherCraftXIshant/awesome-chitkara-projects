@@ -53,7 +53,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 ## Web Apps
 
 <!-- Awaiting community submissions. Add an eligible project here. -->
-- [RepoCipher - AI](https://github.com/CipherCraftXIshant/RepoCipher-AI) - It tells everything about your repo / or any repo you want to know about with follow up chatbot assistance and interview panel section to practice if appearing for an interview or class viva or something. 
+- [RepoCipher - AI](https://github.com/CipherCraftXIshant/RepoCipher-AI) - Automated Software Architecture Reverse-Engineering Platform & Technical Interview Simulator . It tells everything about your repo / or any repo you want to know about with follow up chatbot assistance and interview panel section to practice if appearing for an interview or class viva or something. 
 
 ## Mobile Apps
 
